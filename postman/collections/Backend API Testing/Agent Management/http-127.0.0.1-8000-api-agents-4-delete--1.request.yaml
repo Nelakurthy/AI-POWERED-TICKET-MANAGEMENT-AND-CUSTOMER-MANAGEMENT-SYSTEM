@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/agents/4/delete/
+description: ""
+url: http://127.0.0.1:8000/api/agents/4/delete/
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 26000

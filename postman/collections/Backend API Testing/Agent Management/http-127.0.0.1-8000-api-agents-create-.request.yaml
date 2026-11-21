@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/agents/create/
+description: ""
+url: http://127.0.0.1:8000/api/agents/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"agent4\",\r
+
+    \    \"email\": \"agent4@gmail.com\",\r
+
+    \    \"password\": \"Agent4@123\",\r
+
+    \    \"password_confirm\": \"Agent4@123\",\r
+
+    \    \"department\": \"GENERAL\",\r
+
+    \    \"skills\": \"Customer Support\",\r
+
+    \    \"is_available\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 5000

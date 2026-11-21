@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"subject\": \"Unable to login to my account\",\r
+
+    \  \"description\": \"I am unable to log in even after entering the correct username and password. Please help me resolve this issue.\",\r
+
+    \  \"category\": \"TECH\",\r
+
+    \  \"priority\": \"HIGH\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 9000

@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/customers/1/activate/
+description: ""
+url: http://127.0.0.1:8000/api/customers/1/activate/
+method: PATCH
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 18000

@@ -1,0 +1,298 @@
+
+import os
+from pathlib import Path
+from datetime import timedelta
+
+from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
+
+
+# ==================================================
+# BASE DIRECTORY AND ENVIRONMENT VARIABLES
+# ==================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is missing from backend/.env"
+    )
+
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "DJANGO_ALLOWED_HOSTS",
+        "127.0.0.1,localhost"
+    ).split(",")
+    if host.strip()
+]
+
+
+# ==================================================
+# INSTALLED APPLICATIONS
+# ==================================================
+
+INSTALLED_APPS = [
+    # Django default applications
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+
+    # Third-party applications
+    "rest_framework",
+    "corsheaders",
+    "rest_framework_simplejwt.token_blacklist",
+
+    # SmartDesk AI applications
+    "accounts",
+    "customers",
+    "agents",
+    "tickets",
+    "faqs",
+    "ai_assistant",
+    "notifications",
+    "knowledge_base",
+    "analytics",
+]
+
+
+# ==================================================
+# MIDDLEWARE
+# ==================================================
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+
+# ==================================================
+# CORS CONFIGURATION
+# ==================================================
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+
+# ==================================================
+# URL CONFIGURATION
+# ==================================================
+
+ROOT_URLCONF = "config.urls"
+
+WSGI_APPLICATION = "config.wsgi.application"
+
+ASGI_APPLICATION = "config.asgi.application"
+
+
+# ==================================================
+# TEMPLATE CONFIGURATION
+# ==================================================
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+
+# ==================================================
+# MYSQL DATABASE CONFIGURATION
+# ==================================================
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": os.getenv("DB_NAME", "tms"),
+        "USER": os.getenv("DB_USER", "root"),
+        "PASSWORD": os.getenv("DB_PASSWORD", ""),
+        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+        "PORT": os.getenv("DB_PORT", "3306"),
+        "OPTIONS": {
+            "charset": "utf8mb4",
+        },
+    }
+}
+
+
+# ==================================================
+# CUSTOM USER MODEL
+# ==================================================
+
+AUTH_USER_MODEL = "accounts.User"
+
+
+# ==================================================
+# DJANGO REST FRAMEWORK
+# ==================================================
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+
+    "DEFAULT_PARSER_CLASSES": [
+        "rest_framework.parsers.JSONParser",
+        "rest_framework.parsers.FormParser",
+        "rest_framework.parsers.MultiPartParser",
+    ],
+
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+}
+
+
+# ==================================================
+# JWT AUTHENTICATION
+# ==================================================
+
+SIMPLE_JWT = {
+    # Access token valid for 10 hours
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=10),
+
+    # Refresh token valid for 7 days
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+
+    # Generate a new refresh token during refresh
+    "ROTATE_REFRESH_TOKENS": True,
+
+    # Blacklist the previous refresh token
+    "BLACKLIST_AFTER_ROTATION": True,
+
+    # Update user's last login timestamp
+    "UPDATE_LAST_LOGIN": True,
+
+    # JWT Authorization header
+    "AUTH_HEADER_TYPES": ("Bearer",),
+
+    # Accept access tokens for API authentication
+    "AUTH_TOKEN_CLASSES": (
+        "rest_framework_simplejwt.tokens.AccessToken",
+    ),
+}
+
+
+# ==================================================
+# PASSWORD VALIDATION
+# ==================================================
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "UserAttributeSimilarityValidator"
+        ),
+    },
+    {
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "MinimumLengthValidator"
+        ),
+    },
+    {
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
+        ),
+    },
+    {
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "NumericPasswordValidator"
+        ),
+    },
+]
+
+
+# ==================================================
+# INTERNATIONALIZATION
+# ==================================================
+
+LANGUAGE_CODE = "en-us"
+
+TIME_ZONE = "Asia/Kolkata"
+
+USE_I18N = True
+
+USE_TZ = True
+
+
+# ==================================================
+# STATIC FILES
+# ==================================================
+
+STATIC_URL = "static/"
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+# ==================================================
+# MEDIA FILES
+# ==================================================
+
+MEDIA_URL = "media/"
+
+MEDIA_ROOT = BASE_DIR / "media"
+
+
+# ==================================================
+# OPENAI CONFIGURATION
+# ==================================================
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+
+if not OPENAI_API_KEY:
+    print(
+        "WARNING: OPENAI_API_KEY is not configured in backend/.env"
+    )
+else:
+    print("OpenAI API key loaded successfully.")
+
+
+# ==================================================
+# GOOGLE OAUTH CONFIGURATION
+# ==================================================
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
+
+
+# ==================================================
+# DEFAULT PRIMARY KEY
+# ==================================================
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

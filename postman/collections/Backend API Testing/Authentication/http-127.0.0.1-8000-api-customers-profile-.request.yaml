@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/customers/profile/
+description: ""
+url: http://127.0.0.1:8000/api/customers/profile/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 22000

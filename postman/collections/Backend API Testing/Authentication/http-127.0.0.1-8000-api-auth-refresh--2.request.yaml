@@ -1,0 +1,25 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auth/refresh/
+description: ""
+url: http://127.0.0.1:8000/api/auth/refresh/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"refresh\": \"{{customer_refresh}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      if (response.access) {\r
+
+      \    pm.environment.set(\"customer_access\", response.access);\r
+
+      }"
+    language: text/javascript
+order: 10000

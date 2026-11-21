@@ -1,0 +1,35 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auth/login/
+description: ""
+url: http://127.0.0.1:8000/api/auth/login/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"agent1@gmail.com\",\r
+
+    \    \"password\": \"Agent@12345\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      if (response.access) {\r
+
+      \    pm.environment.set(\"agent_access\", response.access);\r
+
+      }\r
+
+      \r
+
+      if (response.refresh) {\r
+
+      \    pm.environment.set(\"agent_refresh\", response.refresh);\r
+
+      }"
+    language: text/javascript
+order: 1000

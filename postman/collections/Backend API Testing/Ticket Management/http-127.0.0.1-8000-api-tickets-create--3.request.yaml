@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"subject\": \"Incorrect amount deducted from account\",\r
+
+    \  \"description\": \"An incorrect amount was deducted from my account. Please check the transaction and resolve the issue.\",\r
+
+    \  \"category\": \"BILL\",\r
+
+    \  \"priority\": \"MEDIUM\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 8000

@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/TECH-0004/messages/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/TECH-0004/messages/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"message\": \"I have provided the required information. Please check my issue and let me know the next steps.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 30000

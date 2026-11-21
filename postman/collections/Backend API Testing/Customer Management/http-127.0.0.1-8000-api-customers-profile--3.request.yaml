@@ -1,0 +1,27 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/customers/profile/
+description: ""
+url: http://127.0.0.1:8000/api/customers/profile/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"company_name\": \"SmartDesk Solutions\",\r
+
+    \    \"address\": \"Kukatpally Main Road\",\r
+
+    \    \"city\": \"Hyderabad\",\r
+
+    \    \"state\": \"Telangana\",\r
+
+    \    \"postal_code\": \"500072\",\r
+
+    \    \"country\": \"India\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 7000

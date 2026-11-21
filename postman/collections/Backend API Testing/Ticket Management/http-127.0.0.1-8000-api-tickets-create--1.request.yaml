@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"subject\": \"General service inquiry\",\r
+
+    \    \"description\": \"I need assistance with a general service-related question. Please guide me.\",\r
+
+    \    \"category\": \"GEN\",\r
+
+    \    \"priority\": \"LOW\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 6000

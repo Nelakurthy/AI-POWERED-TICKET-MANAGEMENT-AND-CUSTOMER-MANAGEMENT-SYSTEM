@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/detail/TECH-0005/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/detail/TECH-0005/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"

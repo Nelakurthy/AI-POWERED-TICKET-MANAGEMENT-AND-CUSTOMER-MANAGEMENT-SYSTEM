@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/TECH-0005/feedback/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/TECH-0005/feedback/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"rating\": 4,\r
+
+    \    \"comment\": \"Trying to submit a second review.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"
+order: 50000

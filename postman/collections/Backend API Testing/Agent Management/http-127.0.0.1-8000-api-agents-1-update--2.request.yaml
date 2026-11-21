@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/agents/1/update/
+description: ""
+url: http://127.0.0.1:8000/api/agents/1/update/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"department\": \"TECHNICAL\",\r
+
+    \    \"skills\": \"Python, Django, MySQL, REST API, Docker\",\r
+
+    \    \"is_available\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 10000

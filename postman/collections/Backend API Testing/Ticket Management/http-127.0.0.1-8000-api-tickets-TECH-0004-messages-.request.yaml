@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/TECH-0004/messages/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/TECH-0004/messages/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"message\": \"Customer attempting to create a private internal note.\",\r
+
+    \    \"is_internal\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 24000

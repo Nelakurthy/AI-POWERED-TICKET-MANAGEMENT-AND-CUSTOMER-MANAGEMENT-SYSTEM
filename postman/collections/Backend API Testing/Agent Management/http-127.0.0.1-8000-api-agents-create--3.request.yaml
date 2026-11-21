@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/agents/create/
+description: ""
+url: http://127.0.0.1:8000/api/agents/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"billing_agent_test\",\r
+
+    \    \"email\": \"billing_agent_test@gmail.com\",\r
+
+    \    \"password\": \"BillingTest@123\",\r
+
+    \    \"password_confirm\": \"BillingTest@123\",\r
+
+    \    \"department\": \"BILLING\",\r
+
+    \    \"skills\": \"Python, Django, MySQL, Billing Support\",\r
+
+    \    \"is_available\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 22000

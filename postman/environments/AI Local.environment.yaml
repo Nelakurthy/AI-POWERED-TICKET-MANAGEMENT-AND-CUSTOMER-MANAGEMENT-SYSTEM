@@ -1,0 +1,40 @@
+name: AI Local
+values:
+  - key: base_url
+    value: ''
+  - key: ticket_id
+    value: ''
+  - key: ticket_number
+    value: ''
+  - key: customer_id
+    value: ''
+  - key: agent_id
+    value: ''
+  - key: faq_id
+    value: ''
+  - key: article_id
+    value: ''
+  - key: notification_id
+    value: ''
+  - key: conversation_id
+    value: ''
+  - key: customer_access
+    secret: true
+  - key: customer_refresh
+    secret: true
+  - key: agent_access
+    secret: true
+  - key: agent_refresh
+    secret: true
+  - key: agent2_access
+    secret: true
+  - key: agent2_refresh
+    secret: true
+  - key: customer2_access
+    secret: true
+  - key: customer2_refresh
+    secret: true
+  - key: admin_access
+    secret: true
+  - key: admin_refresh
+    value: ''

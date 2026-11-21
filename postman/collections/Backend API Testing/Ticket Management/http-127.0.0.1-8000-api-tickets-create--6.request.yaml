@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"subject\": \"Testing feedback rating validation\",\r
+
+    \    \"description\": \"This ticket is created to test feedback rating validation.\",\r
+
+    \    \"category\": \"TECH\",\r
+
+    \    \"priority\": \"LOW\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"
+order: 42000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"subject\": \"Unable to update account details\",\r
+
+    \    \"description\": \"I am unable to update my personal account details. Please investigate and help me.\",\r
+
+    \    \"category\": \"ACC\",\r
+
+    \    \"priority\": \"HIGH\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 7000
