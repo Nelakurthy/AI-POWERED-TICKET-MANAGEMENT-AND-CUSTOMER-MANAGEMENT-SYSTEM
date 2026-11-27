@@ -1,0 +1,339 @@
+
+.admin-ticket-details-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #202938;
+}
+
+.admin-detail-header {
+  background: #172554;
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-detail-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.admin-detail-header p {
+  margin: 5px 0 0;
+  color: #dbeafe;
+}
+
+.admin-detail-back-button,
+.admin-detail-container button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-detail-back-button {
+  background: white;
+  color: #172554;
+}
+
+.admin-detail-container {
+  width: min(1100px, 92%);
+  margin: 30px auto;
+}
+
+.admin-detail-back-link {
+  background: transparent;
+  color: #1d4ed8;
+  padding: 8px 0 !important;
+  margin-bottom: 15px;
+}
+
+.admin-detail-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+}
+
+.admin-detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 20px;
+}
+
+.admin-detail-title-row h2 {
+  margin: 0 0 8px;
+  color: #1d4ed8;
+}
+
+.admin-detail-title-row h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.admin-detail-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #e5e7eb;
+}
+
+.admin-detail-status.open {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.admin-detail-status.assigned {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.admin-detail-status.in_progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-detail-status.resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-detail-status.closed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 24px 0;
+}
+
+.admin-detail-grid div,
+.admin-manage-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.admin-detail-grid span,
+.admin-manage-field label {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-detail-grid strong {
+  overflow-wrap: anywhere;
+}
+
+.admin-detail-description {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 18px;
+}
+
+.admin-detail-description h3 {
+  margin: 0 0 10px;
+}
+
+.admin-detail-description p {
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.admin-manage-field select,
+.admin-message-form textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 11px;
+  background: white;
+  color: #202938;
+  font: inherit;
+}
+
+.admin-manage-field select:focus,
+.admin-message-form textarea:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #2563eb;
+}
+
+.admin-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.admin-message-item {
+  padding: 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.admin-message-item.internal-note {
+  background: #fffbeb;
+  border-color: #fbbf24;
+}
+
+.admin-message-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.admin-message-heading span,
+.admin-history-item span,
+.admin-history-item small {
+  color: #64748b;
+}
+
+.admin-message-item p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.admin-internal-label {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.admin-message-form > label:first-child {
+  font-weight: 600;
+}
+
+.admin-internal-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #92400e;
+}
+
+.admin-message-form button {
+  align-self: flex-start;
+  background: #1d4ed8;
+  color: white;
+}
+
+.admin-message-form button:hover {
+  background: #1e40af;
+}
+
+.admin-message-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.admin-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 3px solid #2563eb;
+  padding: 5px 0 5px 15px;
+}
+
+.admin-history-item small {
+  font-size: 12px;
+}
+
+.admin-detail-success,
+.admin-detail-error {
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+.admin-detail-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.admin-detail-error {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.admin-detail-muted {
+  color: #64748b;
+}
+
+.admin-ticket-details-loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 750px) {
+  .admin-detail-grid,
+  .admin-manage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-detail-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .admin-detail-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-detail-title-row {
+    flex-direction: column;
+  }
+
+  .admin-detail-grid,
+  .admin-manage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-message-heading {
+    flex-direction: column;
+  }
+}

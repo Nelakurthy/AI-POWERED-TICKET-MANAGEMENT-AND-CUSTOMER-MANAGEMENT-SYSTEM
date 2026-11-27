@@ -15,6 +15,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
+
+# ==================================================
+# SECURITY CONFIGURATION
+# ==================================================
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
@@ -22,7 +27,9 @@ if not SECRET_KEY:
         "DJANGO_SECRET_KEY is missing from backend/.env"
     )
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.getenv(
+    "DJANGO_DEBUG", "True"
+).lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -39,6 +46,7 @@ ALLOWED_HOSTS = [
 # ==================================================
 
 INSTALLED_APPS = [
+
     # Django default applications
     "django.contrib.admin",
     "django.contrib.auth",
@@ -62,6 +70,7 @@ INSTALLED_APPS = [
     "notifications",
     "knowledge_base",
     "analytics",
+    "sla_management.apps.SlaManagementConfig",
 ]
 
 
@@ -72,7 +81,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+
+    # CORS middleware
     "corsheaders.middleware.CorsMiddleware",
+
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -155,6 +167,7 @@ AUTH_USER_MODEL = "accounts.User"
 # ==================================================
 
 REST_FRAMEWORK = {
+
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
@@ -180,25 +193,21 @@ REST_FRAMEWORK = {
 # ==================================================
 
 SIMPLE_JWT = {
+
     # Access token valid for 10 hours
     "ACCESS_TOKEN_LIFETIME": timedelta(hours=10),
 
     # Refresh token valid for 7 days
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
 
-    # Generate a new refresh token during refresh
     "ROTATE_REFRESH_TOKENS": True,
 
-    # Blacklist the previous refresh token
     "BLACKLIST_AFTER_ROTATION": True,
 
-    # Update user's last login timestamp
     "UPDATE_LAST_LOGIN": True,
 
-    # JWT Authorization header
     "AUTH_HEADER_TYPES": ("Bearer",),
 
-    # Accept access tokens for API authentication
     "AUTH_TOKEN_CLASSES": (
         "rest_framework_simplejwt.tokens.AccessToken",
     ),
@@ -210,24 +219,28 @@ SIMPLE_JWT = {
 # ==================================================
 
 AUTH_PASSWORD_VALIDATORS = [
+
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "UserAttributeSimilarityValidator"
         ),
     },
+
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
         ),
     },
+
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "CommonPasswordValidator"
         ),
     },
+
     {
         "NAME": (
             "django.contrib.auth.password_validation."
@@ -272,7 +285,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 # OPENAI CONFIGURATION
 # ==================================================
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+OPENAI_API_KEY = os.getenv(
+    "OPENAI_API_KEY", ""
+).strip()
 
 if not OPENAI_API_KEY:
     print(
@@ -286,9 +301,13 @@ else:
 # GOOGLE OAUTH CONFIGURATION
 # ==================================================
 
-GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_ID = os.getenv(
+    "GOOGLE_CLIENT_ID", ""
+)
 
-GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
+GOOGLE_CLIENT_SECRET = os.getenv(
+    "GOOGLE_CLIENT_SECRET", ""
+)
 
 
 # ==================================================

@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/analytics/overview/
+description: ""
+url: http://127.0.0.1:8000/api/analytics/overview/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{agent_access}}"
+order: 1000

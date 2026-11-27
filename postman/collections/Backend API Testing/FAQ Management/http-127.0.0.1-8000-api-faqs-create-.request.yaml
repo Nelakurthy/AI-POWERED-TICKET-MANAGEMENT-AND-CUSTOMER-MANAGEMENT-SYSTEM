@@ -1,0 +1,20 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/faqs/create/
+description: ""
+url: http://127.0.0.1:8000/api/faqs/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"question\": \"How can I update my phone number?\",\r
+
+    \    \"category\": \"ACC\",\r
+
+    \    \"is_published\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"

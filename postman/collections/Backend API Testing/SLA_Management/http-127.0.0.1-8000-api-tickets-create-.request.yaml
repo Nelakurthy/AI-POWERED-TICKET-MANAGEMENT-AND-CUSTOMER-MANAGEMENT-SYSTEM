@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/create/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"subject\": \"SLA integration testing\",\r
+
+    \    \"description\": \"Testing automatic SLA creation for a new ticket.\",\r
+
+    \    \"category\": \"TECH\",\r
+
+    \    \"priority\": \"HIGH\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 1000

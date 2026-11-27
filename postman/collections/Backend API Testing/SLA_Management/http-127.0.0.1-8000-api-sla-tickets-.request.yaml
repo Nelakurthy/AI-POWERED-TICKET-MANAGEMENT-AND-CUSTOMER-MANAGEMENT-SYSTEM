@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/sla/tickets/
+description: ""
+url: http://127.0.0.1:8000/api/sla/tickets/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 3000

@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/knowledge-base/
+description: ""
+url: http://127.0.0.1:8000/api/knowledge-base/?search=password
+method: GET
+queryParams:
+  search: password
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 13000

@@ -1,4 +1,3 @@
-
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
@@ -11,6 +10,13 @@ from accounts.models import User
 from accounts.permissions import IsAdmin, IsAgent, IsCustomer
 
 from notifications.models import Notification
+
+from sla_management.services import (
+    create_ticket_sla,
+    recalculate_ticket_sla,
+    record_first_response,
+    record_ticket_resolution,
+)
 
 from .models import (
     Ticket,
@@ -230,6 +236,9 @@ class TicketCreateView(generics.CreateAPIView):
 
         ticket = serializer.save(customer=self.request.user)
 
+        # Automatically create SLA for the new ticket.
+        create_ticket_sla(ticket)
+
         TicketStatusHistory.objects.create(
             ticket=ticket,
             previous_status=None,
@@ -340,6 +349,7 @@ class AdminTicketUpdateView(APIView):
 
         previous_status = ticket.status
         previous_agent_id = ticket.assigned_agent_id
+        previous_priority = ticket.priority
 
         data = request.data.copy()
 
@@ -375,6 +385,20 @@ class AdminTicketUpdateView(APIView):
         if serializer.is_valid():
 
             updated_ticket = serializer.save()
+
+            # Recalculate SLA when priority changes.
+            if updated_ticket.priority != previous_priority:
+                recalculate_ticket_sla(
+                    updated_ticket,
+                    updated_ticket.priority,
+                )
+
+            # Record SLA resolution when ticket becomes RESOLVED.
+            if (
+                previous_status != Ticket.Status.RESOLVED
+                and updated_ticket.status == Ticket.Status.RESOLVED
+            ):
+                record_ticket_resolution(updated_ticket)
 
             record_status_history(
                 updated_ticket,
@@ -468,6 +492,13 @@ class AgentTicketUpdateView(APIView):
         if serializer.is_valid():
 
             updated_ticket = serializer.save()
+
+            # Record SLA resolution when agent resolves the ticket.
+            if (
+                previous_status != Ticket.Status.RESOLVED
+                and updated_ticket.status == Ticket.Status.RESOLVED
+            ):
+                record_ticket_resolution(updated_ticket)
 
             record_status_history(
                 updated_ticket,
@@ -659,6 +690,15 @@ class TicketMessageListCreateView(APIView):
                 ticket=ticket,
                 sender=request.user,
             )
+
+            # Record first public response from the assigned agent.
+            # Internal notes and customer replies do not count.
+            if request.user.role == User.Role.AGENT:
+                record_first_response(
+                    ticket,
+                    request.user,
+                    is_internal=message_instance.is_internal,
+                )
 
             # Internal notes should not generate notifications.
             if not message_instance.is_internal:

@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/knowledge-base/create/
+description: ""
+url: http://127.0.0.1:8000/api/knowledge-base/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Agent Test Article\",\r
+
+    \    \"content\": \"Testing whether an agent can create a Knowledge Base article.\",\r
+
+    \    \"category\": \"TECH\",\r
+
+    \    \"is_published\": false\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{agent_access}}"
+order: 10000

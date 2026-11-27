@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/analytics/sla/
+description: ""
+url: http://127.0.0.1:8000/api/analytics/sla/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 2000

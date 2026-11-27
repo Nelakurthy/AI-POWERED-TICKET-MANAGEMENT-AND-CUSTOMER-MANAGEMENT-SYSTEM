@@ -1,0 +1,12 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/knowledge-base/
+description: ""
+url: http://127.0.0.1:8000/api/knowledge-base/?category=TECH
+method: GET
+queryParams:
+  category: TECH
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 14000

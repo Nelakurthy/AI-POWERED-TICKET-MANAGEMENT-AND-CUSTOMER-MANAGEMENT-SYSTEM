@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/tickets/admin/TECH-0009/update/
+description: ""
+url: http://127.0.0.1:8000/api/tickets/admin/TECH-0009/update/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"assigned_agent\": 3,\r
+
+    \    \"status\": \"ASSIGNED\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 3000

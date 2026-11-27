@@ -1,0 +1,174 @@
+
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
+import "./AdminDashboard.css";
+
+function AdminDashboard() {
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const [overview, setOverview] = useState(null);
+  const [agents, setAgents] = useState(null);
+  const [customers, setCustomers] = useState(null);
+  const [sla, setSla] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      try {
+        setError("");
+
+        const responses = await Promise.all([
+          api.get("/analytics/overview/"),
+          api.get("/analytics/agents/"),
+          api.get("/analytics/customers/"),
+          api.get("/analytics/sla/"),
+        ]);
+
+        setOverview(responses[0].data);
+        setAgents(responses[1].data);
+        setCustomers(responses[2].data);
+        setSla(responses[3].data);
+      } catch (err) {
+        setError(
+          err.response?.data?.detail ||
+          "Unable to load dashboard analytics."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAnalytics();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate("/login");
+    } catch {
+      setError("Unable to logout. Please try again.");
+    }
+  };
+
+  const formatLabel = (key) => {
+    return key
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  };
+
+  const renderMetrics = (data) => {
+    if (!data || typeof data !== "object") return null;
+
+    return Object.entries(data)
+      .filter(([, value]) =>
+        value === null ||
+        ["string", "number", "boolean"].includes(typeof value)
+      )
+      .map(([key, value]) => (
+        <div className="admin-metric" key={key}>
+          <span>{formatLabel(key)}</span>
+          <strong>
+            {value === null ? "N/A" : String(value)}
+          </strong>
+        </div>
+      ));
+  };
+
+  if (loading) {
+    return (
+      <div className="admin-loading">
+        Loading Admin Dashboard...
+      </div>
+    );
+  }
+
+  return (
+    <div className="admin-dashboard">
+
+      <header className="admin-header">
+        <div>
+          <h2>SmartDesk AI</h2>
+          <p>Administration Portal</p>
+        </div>
+
+        <div className="admin-header-right">
+          <span>{user?.username || "Administrator"}</span>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      </header>
+
+      <main className="admin-content">
+
+        <section className="admin-welcome">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>
+              Monitor tickets, customers, agents and SLA performance
+              from one place.
+            </p>
+          </div>
+        </section>
+
+        {error && (
+          <div className="admin-error">{error}</div>
+        )}
+
+        <section className="admin-section">
+          <h2>Overall Analytics</h2>
+
+          <div className="admin-metrics-grid">
+            {renderMetrics(overview)}
+
+            {!overview && (
+              <p>No overview data available.</p>
+            )}
+          </div>
+        </section>
+
+        <section className="admin-section">
+          <h2>Agent Analytics</h2>
+
+          <div className="admin-metrics-grid">
+            {renderMetrics(agents)}
+
+            {!agents && (
+              <p>No agent analytics available.</p>
+            )}
+          </div>
+        </section>
+
+        <section className="admin-section">
+          <h2>Customer Analytics</h2>
+
+          <div className="admin-metrics-grid">
+            {renderMetrics(customers)}
+
+            {!customers && (
+              <p>No customer analytics available.</p>
+            )}
+          </div>
+        </section>
+
+        <section className="admin-section">
+          <h2>SLA Performance</h2>
+
+          <div className="admin-metrics-grid">
+            {renderMetrics(sla)}
+
+            {!sla && (
+              <p>No SLA analytics available.</p>
+            )}
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+
+export default AdminDashboard;

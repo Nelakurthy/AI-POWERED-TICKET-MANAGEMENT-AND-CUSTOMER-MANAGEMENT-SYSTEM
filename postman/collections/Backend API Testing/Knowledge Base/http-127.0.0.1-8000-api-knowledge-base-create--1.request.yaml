@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/knowledge-base/create/
+description: ""
+url: http://127.0.0.1:8000/api/knowledge-base/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"How to Reset Your Password\",\r
+
+    \    \"content\": \"Open the login page, click Forgot Password, enter your registered email address, and follow the instructions.\",\r
+
+    \    \"category\": \"ACC\",\r
+
+    \    \"is_published\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 3000

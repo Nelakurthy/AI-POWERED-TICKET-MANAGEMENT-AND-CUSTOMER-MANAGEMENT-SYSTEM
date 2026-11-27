@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/faqs/create/
+description: ""
+url: http://127.0.0.1:8000/api/faqs/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"question\": \"How can I contact billing support?\",\r
+
+    \    \"category\": \"BILL\",\r
+
+    \    \"answer\": \"Contact the billing department.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"
+order: 1000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/knowledge-base/create/
+description: ""
+url: http://127.0.0.1:8000/api/knowledge-base/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Internal Troubleshooting Guide\",\r
+
+    \    \"content\": \"This article contains internal troubleshooting instructions for support staff.\",\r
+
+    \    \"category\": \"TECH\",\r
+
+    \    \"is_published\": false\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 1000

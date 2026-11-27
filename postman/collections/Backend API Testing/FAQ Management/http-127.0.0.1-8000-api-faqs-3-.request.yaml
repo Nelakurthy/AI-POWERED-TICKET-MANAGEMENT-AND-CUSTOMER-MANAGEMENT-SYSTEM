@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/faqs/3/
+description: ""
+url: http://127.0.0.1:8000/api/faqs/3/
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"
+order: 8000

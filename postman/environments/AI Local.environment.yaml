@@ -18,23 +18,23 @@ values:
     value: ''
   - key: conversation_id
     value: ''
-  - key: customer_access
-    secret: true
-  - key: customer_refresh
-    secret: true
-  - key: agent_access
-    secret: true
-  - key: agent_refresh
-    secret: true
-  - key: agent2_access
-    secret: true
-  - key: agent2_refresh
-    secret: true
-  - key: customer2_access
-    secret: true
-  - key: customer2_refresh
-    secret: true
   - key: admin_access
-    secret: true
+    value: ''
   - key: admin_refresh
+    value: ''
+  - key: agent_access
+    value: ''
+  - key: agent_refresh
+    value: ''
+  - key: agent2_access
+    value: ''
+  - key: agent2_refresh
+    value: ''
+  - key: customer_access
+    value: ''
+  - key: customer_refresh
+    value: ''
+  - key: customer2_access
+    value: ''
+  - key: customer2_refresh
     value: ''

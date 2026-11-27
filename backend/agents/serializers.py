@@ -5,6 +5,12 @@ from .models import Agent
 
 
 class AgentSerializer(serializers.ModelSerializer):
+
+    user_id = serializers.IntegerField(
+        source="user.id",
+        read_only=True
+    )
+
     username = serializers.CharField(
         source="user.username",
         read_only=True
@@ -25,6 +31,7 @@ class AgentSerializer(serializers.ModelSerializer):
 
         fields = [
             "id",
+            "user_id",
             "username",
             "email",
             "phone_number",
@@ -37,6 +44,7 @@ class AgentSerializer(serializers.ModelSerializer):
 
         read_only_fields = [
             "id",
+            "user_id",
             "username",
             "email",
             "phone_number",

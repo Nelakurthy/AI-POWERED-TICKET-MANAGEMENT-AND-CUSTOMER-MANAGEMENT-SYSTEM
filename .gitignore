@@ -42,3 +42,7 @@ Thumbs.db
 *.tmp
 *.bak
 .postman/
+
+backend/.env
+frontend/.env
+frontend/.env.*

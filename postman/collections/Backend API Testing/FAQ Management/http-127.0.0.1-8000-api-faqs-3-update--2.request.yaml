@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/faqs/3/update/
+description: ""
+url: http://127.0.0.1:8000/api/faqs/3/update/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"answer\": \"To reset your account password, open the login page, click Forgot Password, enter your registered email address, and follow the password reset link sent to your email.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 6000

@@ -38,4 +38,6 @@ path(
     "api/notifications/",
     include("notifications.urls")
 ),
+path("api/sla/", include("sla_management.urls")),
+path("api/analytics/", include("analytics.urls")),
 ]

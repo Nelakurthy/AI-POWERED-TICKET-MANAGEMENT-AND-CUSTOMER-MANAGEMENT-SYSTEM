@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/faqs/create/
+description: ""
+url: http://127.0.0.1:8000/api/faqs/create/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"question\": \"How can I reset my account password?\",\r
+
+    \    \"category\": \"ACC\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer2_access}}"
+order: 10000

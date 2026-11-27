@@ -1,0 +1,323 @@
+
+.admin-tickets-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+.admin-tickets-header {
+  background: #172554;
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-tickets-header h1 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.admin-tickets-header p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-back-button,
+.admin-refresh-button {
+  padding: 10px 17px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-back-button {
+  background: transparent;
+  color: white;
+}
+
+.admin-refresh-button {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.admin-back-button:hover {
+  background: #334155;
+}
+
+.admin-refresh-button:hover {
+  background: #1d4ed8;
+}
+
+.admin-tickets-container {
+  width: 92%;
+  max-width: 1500px;
+  margin: 35px auto;
+}
+
+.admin-tickets-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.admin-tickets-title h2 {
+  font-size: 28px;
+  margin: 0;
+  color: #0f172a;
+}
+
+.admin-tickets-title p {
+  color: #64748b;
+  margin: 8px 0 0;
+}
+
+.admin-ticket-total {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.admin-message {
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.admin-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.admin-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.admin-ticket-filters {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-ticket-filters input,
+.admin-ticket-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-ticket-filters input:focus,
+.admin-ticket-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.admin-tickets-table-section {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+.admin-tickets-table th {
+  background: #f1f5f9;
+  padding: 15px 13px;
+  text-align: left;
+  font-size: 12px;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.admin-tickets-table td {
+  padding: 15px 13px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.admin-tickets-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-ticket-subject,
+.admin-ticket-email {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+  max-width: 190px;
+  overflow-wrap: anywhere;
+}
+
+.admin-inline-select,
+.admin-agent-select {
+  max-width: 150px;
+  padding: 8px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-inline-select:disabled,
+.admin-agent-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.priority-low {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.priority-medium {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.priority-high {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.priority-urgent {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.status-open {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.status-assigned {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.status-in_progress {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-resolved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-closed {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.admin-view-ticket {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-view-ticket:hover {
+  background: #1d4ed8;
+}
+
+.admin-no-tickets {
+  padding: 50px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.admin-filter-count {
+  text-align: right;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.admin-tickets-loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  color: #334155;
+}
+
+@media (max-width: 900px) {
+  .admin-ticket-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-tickets-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-tickets-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-ticket-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tickets-container {
+    width: 95%;
+    margin: 22px auto;
+  }
+
+  .admin-tickets-title h2 {
+    font-size: 23px;
+  }
+}
