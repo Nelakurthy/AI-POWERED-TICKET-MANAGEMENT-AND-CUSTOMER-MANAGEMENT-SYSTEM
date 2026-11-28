@@ -5,6 +5,7 @@
   color: #20243a;
 }
 
+/* Header */
 .admin-header {
   background: #252b50;
   color: white;
@@ -39,6 +40,7 @@
   font-weight: 600;
 }
 
+/* Main content */
 .admin-content {
   max-width: 1250px;
   margin: auto;
@@ -58,6 +60,64 @@
   color: #68708a;
 }
 
+/* Dashboard navigation */
+.admin-dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.admin-dashboard-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #ffffff;
+}
+
+.admin-dashboard-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.94);
+}
+
+.admin-dashboard-actions button:active {
+  transform: translateY(0);
+}
+
+.admin-faq-button {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18);
+}
+
+.admin-knowledge-button {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+}
+
+.admin-sla-button {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.18);
+}
+
+.admin-analytics-button {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.18);
+}
+
+.admin-notifications-button {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  box-shadow: 0 4px 10px rgba(8, 145, 178, 0.18);
+}
+
+/* Analytics sections */
 .admin-section {
   margin-bottom: 35px;
 }
@@ -94,6 +154,7 @@
   overflow-wrap: anywhere;
 }
 
+/* Error and loading */
 .admin-error {
   background: #feecec;
   color: #b42318;
@@ -109,6 +170,7 @@
   font-size: 20px;
 }
 
+/* Responsive */
 @media (max-width: 600px) {
   .admin-header {
     padding: 18px;
@@ -127,5 +189,15 @@
 
   .admin-welcome h1 {
     font-size: 25px;
+  }
+
+  .admin-dashboard-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .admin-dashboard-actions button {
+    flex: 1 1 140px;
+    padding: 12px 10px;
   }
 }

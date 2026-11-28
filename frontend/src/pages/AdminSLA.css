@@ -1,0 +1,249 @@
+
+.admin-sla-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #20243a;
+}
+
+.admin-sla-header {
+  background: #252b50;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-sla-header h2,
+.admin-sla-header p {
+  margin: 0;
+}
+
+.admin-sla-header p {
+  margin-top: 5px;
+  color: #cbd0e7;
+}
+
+.admin-sla-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-sla-header button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  background: white;
+  color: #252b50;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-sla-content {
+  max-width: 1350px;
+  margin: auto;
+  padding: 32px 24px;
+}
+
+.admin-sla-heading {
+  margin-bottom: 24px;
+}
+
+.admin-sla-heading h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.admin-sla-heading p {
+  color: #68708a;
+  margin: 0;
+}
+
+.admin-sla-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 13px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-sla-panel h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.admin-sla-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 18px;
+  align-items: end;
+}
+
+.admin-sla-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.admin-sla-form input,
+.admin-sla-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d7dbea;
+  border-radius: 7px;
+  background: white;
+  color: #20243a;
+}
+
+.admin-sla-form .admin-sla-checkbox {
+  flex-direction: row;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.admin-sla-checkbox input {
+  width: auto;
+}
+
+.admin-sla-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-sla-form-actions button,
+.admin-sla-actions button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 15px;
+  background: #3157c8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-sla-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-sla-form-actions .admin-sla-cancel {
+  background: #68708a;
+}
+
+.admin-sla-actions .delete {
+  background: #c0392b;
+}
+
+.admin-sla-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-sla-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.admin-sla-table th,
+.admin-sla-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f6;
+  text-align: left;
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.admin-sla-table th {
+  color: #515a76;
+  background: #f7f8fc;
+  font-weight: 700;
+}
+
+.admin-sla-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.sla-active,
+.sla-inactive,
+.sla-breach {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 2px;
+}
+
+.sla-active {
+  background: #e4f7ed;
+  color: #167343;
+}
+
+.sla-inactive {
+  background: #eef0f5;
+  color: #5c6477;
+}
+
+.sla-breach {
+  background: #ffeded;
+  color: #b42318;
+}
+
+.admin-sla-error,
+.admin-sla-success {
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-sla-error {
+  background: #feecec;
+  color: #b42318;
+}
+
+.admin-sla-success {
+  background: #e6f7ed;
+  color: #167343;
+}
+
+.admin-sla-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+@media (max-width: 750px) {
+  .admin-sla-header {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+
+  .admin-sla-header-right {
+    width: 100%;
+  }
+
+  .admin-sla-content {
+    padding: 24px 15px;
+  }
+
+  .admin-sla-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sla-panel {
+    padding: 17px;
+  }
+
+  .admin-sla-heading h1 {
+    font-size: 25px;
+  }
+}

@@ -13,7 +13,6 @@ function AdminDashboard() {
   const [agents, setAgents] = useState(null);
   const [customers, setCustomers] = useState(null);
   const [sla, setSla] = useState(null);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -55,11 +54,10 @@ function AdminDashboard() {
     }
   };
 
-  const formatLabel = (key) => {
-    return key
+  const formatLabel = (key) =>
+    key
       .replace(/_/g, " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase());
-  };
 
   const renderMetrics = (data) => {
     if (!data || typeof data !== "object") return null;
@@ -72,9 +70,7 @@ function AdminDashboard() {
       .map(([key, value]) => (
         <div className="admin-metric" key={key}>
           <span>{formatLabel(key)}</span>
-          <strong>
-            {value === null ? "N/A" : String(value)}
-          </strong>
+          <strong>{value === null ? "N/A" : String(value)}</strong>
         </div>
       ));
   };
@@ -89,7 +85,6 @@ function AdminDashboard() {
 
   return (
     <div className="admin-dashboard">
-
       <header className="admin-header">
         <div>
           <h2>SmartDesk AI</h2>
@@ -103,7 +98,6 @@ function AdminDashboard() {
       </header>
 
       <main className="admin-content">
-
         <section className="admin-welcome">
           <div>
             <h1>Admin Dashboard</h1>
@@ -112,60 +106,78 @@ function AdminDashboard() {
               from one place.
             </p>
           </div>
+
+          <div className="admin-dashboard-actions">
+            <button
+              className="admin-faq-button"
+              onClick={() => navigate("/admin/faqs")}
+            >
+              FAQ Management
+            </button>
+
+            <button
+              className="admin-knowledge-button"
+              onClick={() => navigate("/admin/knowledge-base")}
+            >
+              Knowledge Base
+            </button>
+
+            <button
+              className="admin-sla-button"
+              onClick={() => navigate("/admin/sla")}
+            >
+              SLA Management
+            </button>
+
+            <button
+              className="admin-analytics-button"
+              onClick={() => navigate("/admin/analytics")}
+            >
+              Analytics
+            </button>
+
+            <button
+              className="admin-notifications-button"
+              onClick={() => navigate("/admin/notifications")}
+            >
+              Notifications
+            </button>
+          </div>
         </section>
 
-        {error && (
-          <div className="admin-error">{error}</div>
-        )}
+        {error && <div className="admin-error">{error}</div>}
 
         <section className="admin-section">
           <h2>Overall Analytics</h2>
-
           <div className="admin-metrics-grid">
             {renderMetrics(overview)}
-
-            {!overview && (
-              <p>No overview data available.</p>
-            )}
+            {!overview && <p>No overview data available.</p>}
           </div>
         </section>
 
         <section className="admin-section">
           <h2>Agent Analytics</h2>
-
           <div className="admin-metrics-grid">
             {renderMetrics(agents)}
-
-            {!agents && (
-              <p>No agent analytics available.</p>
-            )}
+            {!agents && <p>No agent analytics available.</p>}
           </div>
         </section>
 
         <section className="admin-section">
           <h2>Customer Analytics</h2>
-
           <div className="admin-metrics-grid">
             {renderMetrics(customers)}
-
-            {!customers && (
-              <p>No customer analytics available.</p>
-            )}
+            {!customers && <p>No customer analytics available.</p>}
           </div>
         </section>
 
         <section className="admin-section">
           <h2>SLA Performance</h2>
-
           <div className="admin-metrics-grid">
             {renderMetrics(sla)}
-
-            {!sla && (
-              <p>No SLA analytics available.</p>
-            )}
+            {!sla && <p>No SLA analytics available.</p>}
           </div>
         </section>
-
       </main>
     </div>
   );

@@ -1,0 +1,281 @@
+
+.agent-sla-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.agent-sla-header {
+  background: #172554;
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.agent-sla-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.agent-sla-header p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+}
+
+.agent-sla-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.agent-sla-actions button {
+  padding: 10px 17px;
+  border: 1px solid white;
+  border-radius: 7px;
+  background: white;
+  color: #172554;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.agent-sla-actions button:hover {
+  background: #dbeafe;
+}
+
+.agent-sla-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Main content */
+.agent-sla-content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px 5%;
+}
+
+.agent-sla-content > h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.agent-sla-subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* Statistics */
+.agent-sla-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.agent-sla-stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.agent-sla-stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.agent-sla-stat-card strong {
+  font-size: 28px;
+  color: #172554;
+}
+
+.agent-sla-stat-card .agent-sla-warning {
+  color: #d97706;
+}
+
+.agent-sla-stat-card .agent-sla-danger {
+  color: #dc2626;
+}
+
+/* Sections */
+.agent-sla-section {
+  background: white;
+  padding: 22px;
+  border-radius: 11px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.agent-sla-section h3 {
+  margin: 0 0 18px;
+  font-size: 19px;
+}
+
+/* Tables */
+.agent-sla-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.agent-sla-table-wrap table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.agent-sla-table-wrap th,
+.agent-sla-table-wrap td {
+  text-align: left;
+  padding: 13px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.agent-sla-table-wrap th {
+  background: #f8fafc;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.agent-sla-table-wrap td {
+  color: #334155;
+}
+
+/* Priority badges */
+.agent-sla-priority {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agent-sla-priority.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.agent-sla-priority.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.agent-sla-priority.high {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.agent-sla-priority.urgent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* SLA status badges */
+.agent-sla-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agent-sla-status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.agent-sla-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.agent-sla-status.breached,
+.agent-sla-breach {
+  display: inline-block;
+  margin: 2px;
+  padding: 5px 8px;
+  border-radius: 15px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Messages */
+.agent-sla-message {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+}
+
+.agent-sla-error {
+  padding: 15px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.agent-sla-error button {
+  margin-top: 10px;
+  padding: 9px 17px;
+  background: #b91c1c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .agent-sla-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .agent-sla-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .agent-sla-actions {
+    width: 100%;
+  }
+
+  .agent-sla-actions button {
+    flex: 1;
+  }
+
+  .agent-sla-content {
+    padding: 22px 4%;
+  }
+
+  .agent-sla-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .agent-sla-stat-card {
+    padding: 15px;
+  }
+
+  .agent-sla-stat-card strong {
+    font-size: 24px;
+  }
+
+  .agent-sla-section {
+    padding: 15px;
+  }
+}

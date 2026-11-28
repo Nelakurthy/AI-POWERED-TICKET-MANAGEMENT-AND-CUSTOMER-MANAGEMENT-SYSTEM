@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "./AgentDashboard.css";
 
@@ -12,21 +12,18 @@ function getList(data) {
 }
 
 function AgentDashboard() {
+  const navigate = useNavigate();
+
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
 
-  useEffect(() => {
-    fetchTickets();
-  }, []);
-
   const fetchTickets = async () => {
     try {
       setLoading(true);
       setError("");
-
       const response = await api.get("/tickets/list/");
       setTickets(getList(response.data));
     } catch (err) {
@@ -38,6 +35,10 @@ function AgentDashboard() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchTickets();
+  }, []);
 
   const stats = useMemo(() => ({
     total: tickets.length,
@@ -65,75 +66,89 @@ function AgentDashboard() {
     });
   }, [tickets, search, statusFilter]);
 
-  const formatDate = (date) => {
-    if (!date) return "—";
-    return new Date(date).toLocaleString();
-  };
+  const formatDate = (date) =>
+    date ? new Date(date).toLocaleString() : "—";
 
   return (
     <div className="agent-dashboard">
-
       <header className="agent-header">
         <div>
           <h1>SmartDesk AI</h1>
           <p>Agent Workspace</p>
         </div>
 
-        <button onClick={fetchTickets} className="refresh-button">
-          Refresh Tickets
-        </button>
+        <div className="agent-header-actions">
+          <button
+            onClick={() => navigate("/agent/knowledge-base")}
+            className="agent-knowledge-button"
+          >
+            Knowledge Base
+          </button>
+
+          <button
+            onClick={() => navigate("/agent/sla")}
+            className="agent-sla-button"
+          >
+            SLA Management
+          </button>
+
+          <button
+            onClick={() => navigate("/agent/notifications")}
+            className="agent-notifications-button"
+          >
+            Notifications
+          </button>
+
+          <button
+            onClick={fetchTickets}
+            className="refresh-button"
+            disabled={loading}
+          >
+            {loading ? "Refreshing..." : "Refresh Tickets"}
+          </button>
+        </div>
       </header>
 
       <main className="agent-content">
-
         <section className="agent-welcome">
           <h2>Agent Dashboard</h2>
           <p>View and manage the tickets assigned to you.</p>
         </section>
 
         <section className="agent-stats">
-
           <div className="agent-stat-card">
             <span>Total Tickets</span>
             <strong>{stats.total}</strong>
           </div>
-
           <div className="agent-stat-card">
             <span>Open</span>
             <strong>{stats.open}</strong>
           </div>
-
           <div className="agent-stat-card">
             <span>Assigned</span>
             <strong>{stats.assigned}</strong>
           </div>
-
           <div className="agent-stat-card">
             <span>In Progress</span>
             <strong>{stats.inProgress}</strong>
           </div>
-
           <div className="agent-stat-card">
             <span>Resolved</span>
             <strong>{stats.resolved}</strong>
           </div>
-
           <div className="agent-stat-card">
             <span>Closed</span>
             <strong>{stats.closed}</strong>
           </div>
-
         </section>
 
         <section className="agent-ticket-section">
-
           <div className="agent-section-heading">
             <h2>My Assigned Tickets</h2>
             <p>Tickets assigned to your agent account.</p>
           </div>
 
           <div className="agent-filters">
-
             <input
               type="text"
               placeholder="Search ticket number, subject or customer..."
@@ -152,7 +167,6 @@ function AgentDashboard() {
               <option value="RESOLVED">Resolved</option>
               <option value="CLOSED">Closed</option>
             </select>
-
           </div>
 
           {loading ? (
@@ -165,10 +179,8 @@ function AgentDashboard() {
           ) : filteredTickets.length === 0 ? (
             <p className="agent-message">No assigned tickets found.</p>
           ) : (
-
             <div className="agent-table-wrapper">
               <table className="agent-ticket-table">
-
                 <thead>
                   <tr>
                     <th>Ticket Number</th>
@@ -185,36 +197,28 @@ function AgentDashboard() {
                 <tbody>
                   {filteredTickets.map((ticket) => (
                     <tr key={ticket.id}>
-
                       <td className="agent-ticket-number">
                         <Link to={`/agent/tickets/${ticket.ticket_number}`}>
                           {ticket.ticket_number}
                         </Link>
                       </td>
-
                       <td>{ticket.subject}</td>
-
                       <td>
                         <div>{ticket.customer_username || "—"}</div>
                         <small>{ticket.customer_email || ""}</small>
                       </td>
-
                       <td>{ticket.category}</td>
-
                       <td>
                         <span className={`priority-badge ${ticket.priority?.toLowerCase()}`}>
                           {ticket.priority}
                         </span>
                       </td>
-
                       <td>
                         <span className={`agent-status ${ticket.status?.toLowerCase()}`}>
                           {ticket.status?.replaceAll("_", " ")}
                         </span>
                       </td>
-
                       <td>{formatDate(ticket.created_at)}</td>
-
                       <td>
                         <Link
                           className="agent-view-link"
@@ -223,17 +227,13 @@ function AgentDashboard() {
                           View
                         </Link>
                       </td>
-
                     </tr>
                   ))}
                 </tbody>
-
               </table>
             </div>
           )}
-
         </section>
-
       </main>
     </div>
   );

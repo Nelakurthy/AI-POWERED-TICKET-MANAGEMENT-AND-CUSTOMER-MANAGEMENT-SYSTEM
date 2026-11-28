@@ -1,0 +1,137 @@
+
+.customer-sla-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.customer-sla-header {
+  background: #312e81;
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.customer-sla-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.customer-sla-header p {
+  margin: 5px 0 0;
+  opacity: 0.85;
+}
+
+.customer-sla-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.customer-sla-actions button {
+  padding: 10px 16px;
+  border: 1px solid white;
+  border-radius: 7px;
+  background: white;
+  color: #312e81;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-sla-actions button:hover {
+  background: #e0e7ff;
+}
+
+.customer-sla-content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px 5%;
+}
+
+.customer-sla-content > h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.customer-sla-subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.customer-sla-section {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.customer-sla-section h3 {
+  margin: 0 0 18px;
+}
+
+.customer-sla-table-wrap {
+  overflow-x: auto;
+}
+
+.customer-sla-table-wrap table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.customer-sla-table-wrap th,
+.customer-sla-table-wrap td {
+  text-align: left;
+  padding: 13px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.customer-sla-table-wrap th {
+  background: #f8fafc;
+  color: #475569;
+}
+
+.customer-sla-breach {
+  display: inline-block;
+  margin: 2px;
+  padding: 5px 8px;
+  border-radius: 15px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.customer-sla-message {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+  background: white;
+  border-radius: 10px;
+}
+
+.customer-sla-error {
+  padding: 15px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .customer-sla-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-sla-content {
+    padding: 22px 4%;
+  }
+
+  .customer-sla-section {
+    padding: 15px;
+  }
+}

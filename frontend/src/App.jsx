@@ -11,31 +11,55 @@ import { AuthProvider } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Admin Pages
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminTickets from "./pages/AdminTickets";
 import AdminTicketDetails from "./pages/AdminTicketDetails";
+import AdminFAQs from "./pages/AdminFAQs";
+import AdminKnowledgeBase from "./pages/AdminKnowledgeBase";
+import AdminSLA from "./pages/AdminSLA";
+import AdminAnalytics from "./pages/AdminAnalytics";
+import AdminNotifications from "./pages/AdminNotifications";
 
+// Agent Pages
 import AgentDashboard from "./pages/AgentDashboard";
 import AgentTicketDetails from "./pages/AgentTicketDetails";
+import AgentKnowledgeBase from "./pages/AgentKnowledgeBase";
+import AgentSLA from "./pages/AgentSLA";
+import AgentNotifications from "./pages/AgentNotifications";
 
+// Customer Pages
 import CustomerDashboard from "./pages/CustomerDashboard";
 import CreateTicket from "./pages/CreateTicket";
 import MyTickets from "./pages/MyTickets";
 import TicketDetails from "./pages/TicketDetails";
-
-import ProtectedRoute from "./components/ProtectedRoute";
+import CustomerFAQs from "./pages/CustomerFAQs";
+import CustomerKnowledgeBase from "./pages/CustomerKnowledgeBase";
+import CustomerSLA from "./pages/CustomerSLA";
+import CustomerNotifications from "./pages/CustomerNotifications";
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <AuthProvider>
+      <BrowserRouter>
         <Routes>
 
-          {/* Public Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          {/* PUBLIC ROUTES */}
 
-          {/* Admin Routes */}
+          <Route
+            path="/login"
+            element={<Login />}
+          />
+
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+
+          {/* ADMIN ROUTES */}
+
           <Route
             path="/admin"
             element={
@@ -63,7 +87,53 @@ function App() {
             }
           />
 
-          {/* Agent Routes */}
+          <Route
+            path="/admin/faqs"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminFAQs />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/knowledge-base"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminKnowledgeBase />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/sla"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminSLA />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/analytics"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminAnalytics />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/notifications"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminNotifications />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* AGENT ROUTES */}
+
           <Route
             path="/agent"
             element={
@@ -82,7 +152,35 @@ function App() {
             }
           />
 
-          {/* Customer Routes */}
+          <Route
+            path="/agent/knowledge-base"
+            element={
+              <ProtectedRoute allowedRoles={["AGENT"]}>
+                <AgentKnowledgeBase />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/agent/sla"
+            element={
+              <ProtectedRoute allowedRoles={["AGENT"]}>
+                <AgentSLA />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/agent/notifications"
+            element={
+              <ProtectedRoute allowedRoles={["AGENT"]}>
+                <AgentNotifications />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* CUSTOMER ROUTES */}
+
           <Route
             path="/customer"
             element={
@@ -119,7 +217,44 @@ function App() {
             }
           />
 
-          {/* Default Routes */}
+          <Route
+            path="/customer/faqs"
+            element={
+              <ProtectedRoute allowedRoles={["CUSTOMER"]}>
+                <CustomerFAQs />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/customer/knowledge-base"
+            element={
+              <ProtectedRoute allowedRoles={["CUSTOMER"]}>
+                <CustomerKnowledgeBase />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/customer/sla"
+            element={
+              <ProtectedRoute allowedRoles={["CUSTOMER"]}>
+                <CustomerSLA />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/customer/notifications"
+            element={
+              <ProtectedRoute allowedRoles={["CUSTOMER"]}>
+                <CustomerNotifications />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* DEFAULT ROUTES */}
+
           <Route
             path="/"
             element={<Navigate to="/login" replace />}
@@ -131,8 +266,8 @@ function App() {
           />
 
         </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

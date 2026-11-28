@@ -1,3 +1,4 @@
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
@@ -41,7 +42,6 @@ def create_notification(recipient, ticket, notification_type, message):
     """
     Create a notification for a specific user.
     """
-
     if recipient is None:
         return
 
@@ -62,7 +62,6 @@ def notify_ticket_participants(
     """
     Notify the customer and assigned agent.
     """
-
     excluded_ids = set(exclude_user_ids or [])
 
     recipients = [ticket.customer]
@@ -73,7 +72,6 @@ def notify_ticket_participants(
     notified_ids = set()
 
     for recipient in recipients:
-
         if recipient.id in excluded_ids:
             continue
 
@@ -116,6 +114,14 @@ def validate_status_transition(ticket, new_status, user):
             Ticket.Status.IN_PROGRESS,
             User.Role.AGENT,
         ),
+
+        # Allow assigned agents to start working on OPEN tickets.
+        (
+            Ticket.Status.OPEN,
+            Ticket.Status.IN_PROGRESS,
+            User.Role.AGENT,
+        ),
+
         (
             Ticket.Status.IN_PROGRESS,
             Ticket.Status.RESOLVED,
@@ -236,7 +242,6 @@ class TicketCreateView(generics.CreateAPIView):
 
         ticket = serializer.save(customer=self.request.user)
 
-        # Automatically create SLA for the new ticket.
         create_ticket_sla(ticket)
 
         TicketStatusHistory.objects.create(
@@ -246,7 +251,6 @@ class TicketCreateView(generics.CreateAPIView):
             changed_by=self.request.user,
         )
 
-        # Notify all administrators about the new ticket.
         admins = User.objects.filter(role=User.Role.ADMIN)
 
         for admin in admins:
@@ -386,14 +390,12 @@ class AdminTicketUpdateView(APIView):
 
             updated_ticket = serializer.save()
 
-            # Recalculate SLA when priority changes.
             if updated_ticket.priority != previous_priority:
                 recalculate_ticket_sla(
                     updated_ticket,
                     updated_ticket.priority,
                 )
 
-            # Record SLA resolution when ticket becomes RESOLVED.
             if (
                 previous_status != Ticket.Status.RESOLVED
                 and updated_ticket.status == Ticket.Status.RESOLVED
@@ -406,7 +408,6 @@ class AdminTicketUpdateView(APIView):
                 request.user,
             )
 
-            # Notify the newly assigned agent.
             if (
                 updated_ticket.assigned_agent_id
                 and updated_ticket.assigned_agent_id != previous_agent_id
@@ -421,7 +422,6 @@ class AdminTicketUpdateView(APIView):
                     ),
                 )
 
-            # Notify ticket participants about status changes.
             notify_status_change(
                 updated_ticket,
                 previous_status,
@@ -493,7 +493,6 @@ class AgentTicketUpdateView(APIView):
 
             updated_ticket = serializer.save()
 
-            # Record SLA resolution when agent resolves the ticket.
             if (
                 previous_status != Ticket.Status.RESOLVED
                 and updated_ticket.status == Ticket.Status.RESOLVED
@@ -691,8 +690,6 @@ class TicketMessageListCreateView(APIView):
                 sender=request.user,
             )
 
-            # Record first public response from the assigned agent.
-            # Internal notes and customer replies do not count.
             if request.user.role == User.Role.AGENT:
                 record_first_response(
                     ticket,
@@ -700,7 +697,6 @@ class TicketMessageListCreateView(APIView):
                     is_internal=message_instance.is_internal,
                 )
 
-            # Internal notes should not generate notifications.
             if not message_instance.is_internal:
 
                 notification_type = (
@@ -713,7 +709,6 @@ class TicketMessageListCreateView(APIView):
 
                 if request.user.role == User.Role.CUSTOMER:
 
-                    # Notify assigned agent about customer reply.
                     if ticket.assigned_agent:
                         create_notification(
                             ticket.assigned_agent,
@@ -724,7 +719,6 @@ class TicketMessageListCreateView(APIView):
 
                 elif request.user.role == User.Role.AGENT:
 
-                    # Notify customer about agent reply.
                     create_notification(
                         ticket.customer,
                         ticket,
@@ -734,7 +728,6 @@ class TicketMessageListCreateView(APIView):
 
                 elif request.user.role == User.Role.ADMIN:
 
-                    # Admin replies notify both ticket participants.
                     notify_ticket_participants(
                         ticket,
                         notification_type,

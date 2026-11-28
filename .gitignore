@@ -1,48 +1,23 @@
-
 # Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
 venv/
 .venv/
-env/
+__pycache__/
+*.py[cod]
 
-# Django
-*.log
-db.sqlite3
-media/
-staticfiles/
-
-# Environment variables and secrets
+# Environment secrets
 .env
 .env.*
 !.env.example
 
-# Frontend dependencies
+# React
 node_modules/
 dist/
 build/
-.next/
-coverage/
 
-# Frontend environment files
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Editors and operating systems
+# IDE
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
 
-# Temporary files
-*.tmp
-*.bak
-.postman/
-
-backend/.env
-frontend/.env
-frontend/.env.*
+# Database
+*.sqlite3
+/.postman/
