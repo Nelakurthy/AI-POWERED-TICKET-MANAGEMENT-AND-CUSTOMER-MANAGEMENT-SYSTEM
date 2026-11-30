@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/ai/conversations/1/chat/
+description: ""
+url: http://127.0.0.1:8000/api/ai/conversations/1/chat/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"message\": \"Hello SmartDesk AI. Explain how you can help customers with ticket management.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 4000

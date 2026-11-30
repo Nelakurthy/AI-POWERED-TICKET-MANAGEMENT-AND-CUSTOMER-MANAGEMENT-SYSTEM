@@ -84,6 +84,13 @@ function CustomerDashboard() {
             </button>
 
             <button
+              className="my-tickets-button"
+              onClick={() => navigate("/customer/my-tickets")}
+            >
+              My Tickets
+            </button>
+
+            <button
               className="view-faq-button"
               onClick={() => navigate("/customer/faqs")}
             >
@@ -110,6 +117,15 @@ function CustomerDashboard() {
             >
               Notifications
             </button>
+
+            <button
+  className="dashboard-ai-button"
+  onClick={() => navigate("/ai-assistant")}
+>
+  <span className="ai-robot-icon">🤖</span>
+  <span>AI Assistant</span>
+  <span className="ai-button-arrow">→</span>
+</button>
           </div>
         </section>
 
@@ -118,14 +134,17 @@ function CustomerDashboard() {
             <span>Total Tickets</span>
             <h2>{tickets.length}</h2>
           </div>
+
           <div className="stat-card">
             <span>Active Tickets</span>
             <h2>{activeTickets.length}</h2>
           </div>
+
           <div className="stat-card">
             <span>Resolved Tickets</span>
             <h2>{resolvedTickets.length}</h2>
           </div>
+
           <div className="stat-card">
             <span>Closed Tickets</span>
             <h2>{closedTickets.length}</h2>
@@ -155,20 +174,38 @@ function CustomerDashboard() {
                     <th>Created</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {tickets.slice(0, 10).map((ticket) => (
                     <tr key={ticket.id}>
-                      <td>{ticket.ticket_number}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="dashboard-ticket-link"
+                          onClick={() =>
+                            navigate(
+                              `/customer/tickets/${ticket.ticket_number}`
+                            )
+                          }
+                        >
+                          {ticket.ticket_number}
+                        </button>
+                      </td>
+
                       <td>{ticket.subject}</td>
                       <td>{ticket.priority}</td>
+
                       <td>
                         <span className="ticket-status">
                           {ticket.status}
                         </span>
                       </td>
+
                       <td>
                         {ticket.created_at
-                          ? new Date(ticket.created_at).toLocaleDateString()
+                          ? new Date(
+                              ticket.created_at
+                            ).toLocaleDateString()
                           : "-"}
                       </td>
                     </tr>

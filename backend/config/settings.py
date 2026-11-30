@@ -282,19 +282,24 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 # ==================================================
-# OPENAI CONFIGURATION
+# GOOGLE GEMINI CONFIGURATION
 # ==================================================
 
-OPENAI_API_KEY = os.getenv(
-    "OPENAI_API_KEY", ""
+GEMINI_API_KEY = os.getenv(
+    "GEMINI_API_KEY", ""
 ).strip()
 
-if not OPENAI_API_KEY:
+GEMINI_MODEL = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-3.8-flash"
+).strip()
+
+if not GEMINI_API_KEY:
     print(
-        "WARNING: OPENAI_API_KEY is not configured in backend/.env"
+        "WARNING: GEMINI_API_KEY is not configured in backend/.env"
     )
 else:
-    print("OpenAI API key loaded successfully.")
+    print("Gemini API key loaded successfully.")
 
 
 # ==================================================
@@ -303,11 +308,11 @@ else:
 
 GOOGLE_CLIENT_ID = os.getenv(
     "GOOGLE_CLIENT_ID", ""
-)
+).strip()
 
 GOOGLE_CLIENT_SECRET = os.getenv(
     "GOOGLE_CLIENT_SECRET", ""
-)
+).strip()
 
 
 # ==================================================

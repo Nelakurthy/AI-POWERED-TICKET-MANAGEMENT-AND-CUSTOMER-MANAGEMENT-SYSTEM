@@ -21,3 +21,9 @@ build/
 # Database
 *.sqlite3
 /.postman/
+
+# Backend and frontend environment files
+backend/.env
+frontend/.env
+backend/.env.*
+frontend/.env.*

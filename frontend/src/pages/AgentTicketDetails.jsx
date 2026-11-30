@@ -9,7 +9,22 @@ function getList(data) {
   if (Array.isArray(data?.results)) return data.results;
   if (Array.isArray(data?.messages)) return data.messages;
   if (Array.isArray(data?.history)) return data.history;
+  if (Array.isArray(data?.data)) return data.data;
   return [];
+}
+
+function getErrorMessage(err, fallback) {
+  const data = err?.response?.data;
+
+  if (typeof data?.detail === "string") return data.detail;
+  if (typeof data?.error === "string") return data.error;
+
+  if (data && typeof data === "object") {
+    const firstError = Object.values(data).flat()[0];
+    if (typeof firstError === "string") return firstError;
+  }
+
+  return fallback;
 }
 
 function AgentTicketDetails() {
@@ -27,32 +42,57 @@ function AgentTicketDetails() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [updating, setUpdating] = useState(false);
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const fetchTicketData = useCallback(async () => {
+  const fetchTicketData = useCallback(async (showLoader = false) => {
     try {
-      setLoading(true);
+      if (showLoader) setLoading(true);
+
       setError("");
 
-      const [ticketResponse, messagesResponse, historyResponse] =
-        await Promise.all([
-          api.get(`/tickets/detail/${ticketNumber}/`),
-          api.get(`/tickets/${ticketNumber}/messages/`),
-          api.get(`/tickets/${ticketNumber}/status-history/`),
-        ]);
+      const ticketResponse = await api.get(
+        `/tickets/detail/${ticketNumber}/`
+      );
 
       const ticketData =
         ticketResponse.data?.ticket || ticketResponse.data;
 
       setTicket(ticketData);
       setNewStatus(ticketData.status || "");
-      setMessages(getList(messagesResponse.data));
-      setHistory(getList(historyResponse.data));
+
+      const [messagesResult, historyResult] =
+        await Promise.allSettled([
+          api.get(`/tickets/${ticketNumber}/messages/`),
+          api.get(`/tickets/${ticketNumber}/status-history/`),
+        ]);
+
+      if (messagesResult.status === "fulfilled") {
+        setMessages(getList(messagesResult.value.data));
+      } else {
+        setMessages([]);
+        setError(
+          getErrorMessage(
+            messagesResult.reason,
+            "Unable to load ticket messages."
+          )
+        );
+      }
+
+      if (historyResult.status === "fulfilled") {
+        setHistory(getList(historyResult.value.data));
+      } else {
+        setHistory([]);
+        setError((previous) =>
+          previous
+            ? `${previous} Status history could not be loaded.`
+            : "Unable to load ticket status history."
+        );
+      }
     } catch (err) {
       setError(
-        err.response?.data?.detail ||
-          "Unable to load ticket details."
+        getErrorMessage(err, "Unable to load ticket details.")
       );
     } finally {
       setLoading(false);
@@ -60,15 +100,29 @@ function AgentTicketDetails() {
   }, [ticketNumber]);
 
   useEffect(() => {
-    fetchTicketData();
+    fetchTicketData(true);
   }, [fetchTicketData]);
+
+  const getAvailableStatuses = () => {
+    if (ticket?.status === "OPEN") {
+      return ["OPEN", "IN_PROGRESS"];
+    }
+
+    if (ticket?.status === "ASSIGNED") {
+      return ["ASSIGNED", "IN_PROGRESS"];
+    }
+
+    if (ticket?.status === "IN_PROGRESS") {
+      return ["IN_PROGRESS", "RESOLVED"];
+    }
+
+    return [ticket?.status].filter(Boolean);
+  };
 
   const handleStatusUpdate = async (e) => {
     e.preventDefault();
 
-    if (!newStatus || newStatus === ticket?.status) {
-      return;
-    }
+    if (!newStatus || newStatus === ticket?.status) return;
 
     try {
       setUpdating(true);
@@ -81,12 +135,10 @@ function AgentTicketDetails() {
       );
 
       setSuccess("Ticket status updated successfully.");
-      await fetchTicketData();
+      await fetchTicketData(false);
     } catch (err) {
       setError(
-        err.response?.data?.detail ||
-          err.response?.data?.status?.[0] ||
-          "Unable to update ticket status."
+        getErrorMessage(err, "Unable to update ticket status.")
       );
     } finally {
       setUpdating(false);
@@ -106,12 +158,12 @@ function AgentTicketDetails() {
       setError("");
       setSuccess("");
 
+      const wasInternal = isInternal;
+
       await api.post(`/tickets/${ticketNumber}/messages/`, {
         message: message.trim(),
-        is_internal: isInternal,
+        is_internal: wasInternal,
       });
-
-      const wasInternal = isInternal;
 
       setMessage("");
       setIsInternal(false);
@@ -122,11 +174,10 @@ function AgentTicketDetails() {
           : "Reply sent successfully."
       );
 
-      await fetchTicketData();
+      await fetchTicketData(false);
     } catch (err) {
       setError(
-        err.response?.data?.detail ||
-          "Unable to send message."
+        getErrorMessage(err, "Unable to send message.")
       );
     } finally {
       setSending(false);
@@ -135,24 +186,12 @@ function AgentTicketDetails() {
 
   const formatDate = (date) => {
     if (!date) return "—";
-    return new Date(date).toLocaleString();
-  };
 
-  // Agent status workflow
-  const getAvailableStatuses = () => {
-    if (ticket?.status === "OPEN") {
-      return ["OPEN", "IN_PROGRESS"];
-    }
+    const parsedDate = new Date(date);
 
-    if (ticket?.status === "ASSIGNED") {
-      return ["ASSIGNED", "IN_PROGRESS"];
-    }
+    if (Number.isNaN(parsedDate.getTime())) return "—";
 
-    if (ticket?.status === "IN_PROGRESS") {
-      return ["IN_PROGRESS", "RESOLVED"];
-    }
-
-    return [ticket?.status].filter(Boolean);
+    return parsedDate.toLocaleString();
   };
 
   if (loading) {
@@ -167,6 +206,9 @@ function AgentTicketDetails() {
     return (
       <div className="agent-detail-error">
         <p>{error}</p>
+        <button onClick={() => fetchTicketData(true)}>
+          Retry
+        </button>
         <button onClick={() => navigate("/agent")}>
           Back to Dashboard
         </button>
@@ -197,7 +239,8 @@ function AgentTicketDetails() {
         <div className="agent-detail-top">
           <div>
             <p className="agent-breadcrumb">
-              <Link to="/agent">Agent Dashboard</Link> / Ticket Details
+              <Link to="/agent">Agent Dashboard</Link>
+              {" / "}Ticket Details
             </p>
 
             <h2>{ticket.ticket_number}</h2>
@@ -211,8 +254,17 @@ function AgentTicketDetails() {
           </span>
         </div>
 
-        {error && <div className="agent-alert error">{error}</div>}
-        {success && <div className="agent-alert success">{success}</div>}
+        {error && (
+          <div className="agent-alert error" role="alert">
+            {error}
+          </div>
+        )}
+
+        {success && (
+          <div className="agent-alert success" role="status">
+            {success}
+          </div>
+        )}
 
         <section className="agent-detail-card">
           <h3>Ticket Information</h3>
@@ -230,12 +282,12 @@ function AgentTicketDetails() {
 
             <div>
               <span>Category</span>
-              <strong>{ticket.category}</strong>
+              <strong>{ticket.category || "—"}</strong>
             </div>
 
             <div>
               <span>Priority</span>
-              <strong>{ticket.priority}</strong>
+              <strong>{ticket.priority || "—"}</strong>
             </div>
 
             <div>
@@ -251,7 +303,7 @@ function AgentTicketDetails() {
 
           <div className="agent-description">
             <h4>Description</h4>
-            <p>{ticket.description}</p>
+            <p>{ticket.description || "No description available."}</p>
           </div>
         </section>
 
@@ -288,20 +340,27 @@ function AgentTicketDetails() {
 
           {ticket.status === "OPEN" && (
             <p className="agent-help-text">
-              This ticket is open. Change its status to In Progress when
-              you start investigating the issue.
+              This ticket is open. Change its status to In Progress
+              when you start investigating the issue.
             </p>
           )}
 
           {ticket.status === "ASSIGNED" && (
             <p className="agent-help-text">
-              Start working on this ticket by changing its status to In Progress.
+              Start working on this ticket by changing its status
+              to In Progress.
             </p>
           )}
 
           {ticket.status === "IN_PROGRESS" && (
             <p className="agent-help-text">
               When the issue is resolved, change its status to Resolved.
+            </p>
+          )}
+
+          {ticket.status === "RESOLVED" && (
+            <p className="agent-help-text">
+              This ticket has been resolved.
             </p>
           )}
 
@@ -327,7 +386,9 @@ function AgentTicketDetails() {
                   }`}
                 >
                   <div className="agent-message-heading">
-                    <strong>{item.sender_username || "User"}</strong>
+                    <strong>
+                      {item.sender_username || "User"}
+                    </strong>
                     <span>{formatDate(item.created_at)}</span>
                   </div>
 
@@ -399,14 +460,10 @@ function AgentTicketDetails() {
                       {item.new_status}
                     </strong>
 
-                    <p>
-                      {item.changed_by_username || "System"}
-                    </p>
+                    <p>{item.changed_by_username || "System"}</p>
                   </div>
 
-                  <span>
-                    {formatDate(item.changed_at)}
-                  </span>
+                  <span>{formatDate(item.changed_at)}</span>
                 </div>
               ))}
             </div>

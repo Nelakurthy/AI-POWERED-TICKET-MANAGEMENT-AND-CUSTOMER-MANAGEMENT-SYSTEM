@@ -108,6 +108,16 @@ function AdminDashboard() {
           </div>
 
           <div className="admin-dashboard-actions">
+
+            {/* Ticket Management */}
+            <button
+              className="admin-tickets-button"
+              onClick={() => navigate("/admin/tickets")}
+            >
+              Ticket Management
+            </button>
+
+            {/* FAQ Management */}
             <button
               className="admin-faq-button"
               onClick={() => navigate("/admin/faqs")}
@@ -115,6 +125,7 @@ function AdminDashboard() {
               FAQ Management
             </button>
 
+            {/* Knowledge Base */}
             <button
               className="admin-knowledge-button"
               onClick={() => navigate("/admin/knowledge-base")}
@@ -122,6 +133,7 @@ function AdminDashboard() {
               Knowledge Base
             </button>
 
+            {/* SLA Management */}
             <button
               className="admin-sla-button"
               onClick={() => navigate("/admin/sla")}
@@ -129,6 +141,7 @@ function AdminDashboard() {
               SLA Management
             </button>
 
+            {/* Analytics */}
             <button
               className="admin-analytics-button"
               onClick={() => navigate("/admin/analytics")}
@@ -136,17 +149,34 @@ function AdminDashboard() {
               Analytics
             </button>
 
+            {/* Notifications */}
             <button
               className="admin-notifications-button"
               onClick={() => navigate("/admin/notifications")}
             >
               Notifications
             </button>
+
+            {/* AI Assistant */}
+            <button
+              className="dashboard-ai-button"
+              onClick={() => navigate("/ai-assistant")}
+            >
+              <span className="ai-robot-icon">🤖</span>
+              <span>AI Assistant</span>
+              <span className="ai-button-arrow">→</span>
+            </button>
+
           </div>
         </section>
 
-        {error && <div className="admin-error">{error}</div>}
+        {error && (
+          <div className="admin-error">
+            {error}
+          </div>
+        )}
 
+        {/* Overall Analytics */}
         <section className="admin-section">
           <h2>Overall Analytics</h2>
           <div className="admin-metrics-grid">
@@ -155,6 +185,7 @@ function AdminDashboard() {
           </div>
         </section>
 
+        {/* Agent Analytics */}
         <section className="admin-section">
           <h2>Agent Analytics</h2>
           <div className="admin-metrics-grid">
@@ -163,6 +194,7 @@ function AdminDashboard() {
           </div>
         </section>
 
+        {/* Customer Analytics */}
         <section className="admin-section">
           <h2>Customer Analytics</h2>
           <div className="admin-metrics-grid">
@@ -171,6 +203,7 @@ function AdminDashboard() {
           </div>
         </section>
 
+        {/* SLA Performance */}
         <section className="admin-section">
           <h2>SLA Performance</h2>
           <div className="admin-metrics-grid">

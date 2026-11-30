@@ -92,29 +92,117 @@
   transform: translateY(0);
 }
 
+/* Ticket Management Button */
+.admin-dashboard-actions .admin-tickets-button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #ffffff !important;
+  border: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  font-weight: 700;
+}
+
+.admin-dashboard-actions .admin-tickets-button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* FAQ Management */
 .admin-faq-button {
   background: linear-gradient(135deg, #0d9488, #0f766e);
   box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18);
 }
 
+/* Knowledge Base */
 .admin-knowledge-button {
   background: linear-gradient(135deg, #3b82f6, #1d4ed8);
   box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
 }
 
+/* SLA Management */
 .admin-sla-button {
   background: linear-gradient(135deg, #7c3aed, #5b21b6);
   box-shadow: 0 4px 10px rgba(124, 58, 237, 0.18);
 }
 
+/* Analytics */
 .admin-analytics-button {
   background: linear-gradient(135deg, #ea580c, #c2410c);
   box-shadow: 0 4px 10px rgba(234, 88, 12, 0.18);
 }
 
+/* Notifications */
 .admin-notifications-button {
   background: linear-gradient(135deg, #0891b2, #0e7490);
   box-shadow: 0 4px 10px rgba(8, 145, 178, 0.18);
+}
+
+/* Attractive AI Assistant Button */
+.dashboard-ai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(
+    120deg,
+    #0891b2,
+    #2563eb,
+    #7c3aed
+  );
+  background-size: 200% 200%;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-position 0.4s ease;
+  animation: ai-gradient 5s ease infinite;
+}
+
+.dashboard-ai-button:hover {
+  transform: translateY(-4px) scale(1.02);
+  background-position: 100% 50%;
+  box-shadow: 0 9px 24px rgba(37, 99, 235, 0.4),
+    0 0 18px rgba(124, 58, 237, 0.25);
+  filter: none;
+}
+
+.dashboard-ai-button:active {
+  transform: scale(0.97);
+}
+
+.ai-robot-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-ai-button:hover .ai-robot-icon {
+  transform: rotate(-12deg) scale(1.2);
+}
+
+.ai-button-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-ai-button:hover .ai-button-arrow {
+  transform: translateX(4px);
+}
+
+@keyframes ai-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 /* Analytics sections */
@@ -199,5 +287,17 @@
   .admin-dashboard-actions button {
     flex: 1 1 140px;
     padding: 12px 10px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-ai-button {
+    animation: none;
+    transition: none;
+  }
+
+  .admin-tickets-button {
+    transition: none;
   }
 }

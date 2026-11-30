@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/ai/conversations/
+description: ""
+url: http://127.0.0.1:8000/api/ai/conversations/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"New AI Conversation\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_access}}"
+order: 1000

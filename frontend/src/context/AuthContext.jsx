@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Load the logged-in user's profile.
+  // Load existing authenticated user.
   useEffect(() => {
     const loadUser = async () => {
       const accessToken = localStorage.getItem("access_token");
@@ -39,14 +39,9 @@ export function AuthProvider({ children }) {
     loadUser();
   }, []);
 
-  // Login user.
-  const login = async (email, password) => {
-    const response = await api.post("/auth/login/", {
-      email,
-      password,
-    });
-
-    const { user, tokens } = response.data;
+  // Save authentication tokens and user.
+  const saveAuthentication = (data) => {
+    const { user, tokens } = data;
 
     localStorage.setItem("access_token", tokens.access);
     localStorage.setItem("refresh_token", tokens.refresh);
@@ -56,7 +51,26 @@ export function AuthProvider({ children }) {
     return user;
   };
 
-  // Register a new customer.
+  // Email and password login.
+  const login = async (email, password) => {
+    const response = await api.post("/auth/login/", {
+      email,
+      password,
+    });
+
+    return saveAuthentication(response.data);
+  };
+
+  // Google login.
+  const googleLogin = async (credential) => {
+    const response = await api.post("/auth/google/", {
+      credential,
+    });
+
+    return saveAuthentication(response.data);
+  };
+
+  // Register customer.
   const register = async (userData) => {
     const response = await api.post(
       "/auth/register/",
@@ -66,7 +80,7 @@ export function AuthProvider({ children }) {
     return response.data;
   };
 
-  // Logout user.
+  // Logout.
   const logout = async () => {
     const refreshToken = localStorage.getItem("refresh_token");
 
@@ -83,7 +97,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Update user profile.
+  // Update profile.
   const updateProfile = async (profileData) => {
     const response = await api.patch(
       "/auth/me/",
@@ -99,6 +113,7 @@ export function AuthProvider({ children }) {
     user,
     loading,
     login,
+    googleLogin,
     register,
     logout,
     updateProfile,
@@ -112,7 +127,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Access authentication context.
 export function useAuth() {
   const context = useContext(AuthContext);
 

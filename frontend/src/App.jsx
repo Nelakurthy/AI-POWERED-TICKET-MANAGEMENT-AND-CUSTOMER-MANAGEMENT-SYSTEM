@@ -40,6 +40,9 @@ import CustomerKnowledgeBase from "./pages/CustomerKnowledgeBase";
 import CustomerSLA from "./pages/CustomerSLA";
 import CustomerNotifications from "./pages/CustomerNotifications";
 
+// AI Assistant
+import AIAssistant from "./pages/AIAssistant";
+
 function App() {
   return (
     <AuthProvider>
@@ -47,7 +50,6 @@ function App() {
         <Routes>
 
           {/* PUBLIC ROUTES */}
-
           <Route
             path="/login"
             element={<Login />}
@@ -59,7 +61,6 @@ function App() {
           />
 
           {/* ADMIN ROUTES */}
-
           <Route
             path="/admin"
             element={
@@ -133,7 +134,6 @@ function App() {
           />
 
           {/* AGENT ROUTES */}
-
           <Route
             path="/agent"
             element={
@@ -180,7 +180,6 @@ function App() {
           />
 
           {/* CUSTOMER ROUTES */}
-
           <Route
             path="/customer"
             element={
@@ -253,8 +252,29 @@ function App() {
             }
           />
 
-          {/* DEFAULT ROUTES */}
+          {/* SHARED AI ASSISTANT */}
+          <Route
+            path="/ai-assistant"
+            element={
+              <ProtectedRoute
+                allowedRoles={["ADMIN", "AGENT", "CUSTOMER"]}
+              >
+                <AIAssistant />
+              </ProtectedRoute>
+            }
+          />
 
+          {/* OLD CUSTOMER AI URL */}
+          <Route
+            path="/customer/ai-assistant"
+            element={
+              <ProtectedRoute allowedRoles={["CUSTOMER"]}>
+                <Navigate to="/ai-assistant" replace />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* DEFAULT ROUTES */}
           <Route
             path="/"
             element={<Navigate to="/login" replace />}

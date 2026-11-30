@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/ai/conversations/
+description: ""
+url: http://127.0.0.1:8000/api/ai/conversations/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Gemini AI Test\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_access}}"
+order: 5000

@@ -1,4 +1,8 @@
 
+/* ========================================
+   LOGIN PAGE
+======================================== */
+
 .login-container {
   min-height: 100vh;
   display: flex;
@@ -33,6 +37,10 @@
   font-size: 14px;
 }
 
+/* ========================================
+   LOGIN FORM
+======================================== */
+
 .form-group {
   margin-bottom: 20px;
 }
@@ -59,6 +67,10 @@
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
 .login-button {
   width: 100%;
   padding: 14px;
@@ -69,6 +81,7 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .login-button:hover {
@@ -80,6 +93,10 @@
   cursor: not-allowed;
 }
 
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
 .error-message {
   background: #fee2e2;
   color: #b91c1c;
@@ -88,6 +105,58 @@
   margin-bottom: 20px;
   font-size: 14px;
 }
+
+/* ========================================
+   GOOGLE LOGIN DIVIDER
+======================================== */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* ========================================
+   GOOGLE LOGIN BUTTON
+======================================== */
+
+.google-login-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.google-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+}
+
+.google-loading {
+  margin-top: 10px;
+  color: #475569;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ========================================
+   LOGIN FOOTER
+======================================== */
 
 .login-footer {
   text-align: center;
@@ -104,4 +173,18 @@
 
 .login-footer a:hover {
   text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .login-header h1 {
+    font-size: 26px;
+  }
 }
