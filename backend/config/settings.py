@@ -24,21 +24,33 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
     raise ImproperlyConfigured(
-        "DJANGO_SECRET_KEY is missing from backend/.env"
+        "DJANGO_SECRET_KEY is missing from environment variables"
     )
 
-DEBUG = os.getenv(
-    "DJANGO_DEBUG", "True"
-).lower() == "true"
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
+
+# Support both environment variable names.
+# Render can also provide RENDER_EXTERNAL_HOSTNAME automatically.
+
+allowed_hosts_env = (
+    os.getenv("DJANGO_ALLOWED_HOSTS")
+    or os.getenv("ALLOWED_HOSTS")
+    or "127.0.0.1,localhost,ai-powered-ticket-management-and.onrender.com"
+)
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv(
-        "DJANGO_ALLOWED_HOSTS",
-        "127.0.0.1,localhost"
-    ).split(",")
+    for host in allowed_hosts_env.split(",")
     if host.strip()
 ]
+
+render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+
+if render_hostname and render_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_hostname)
+
+# Render runs behind a reverse proxy.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # ==================================================
@@ -46,7 +58,6 @@ ALLOWED_HOSTS = [
 # ==================================================
 
 INSTALLED_APPS = [
-
     # Django default applications
     "django.contrib.admin",
     "django.contrib.auth",
@@ -81,10 +92,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
-
-    # CORS middleware
     "corsheaders.middleware.CorsMiddleware",
-
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -98,10 +106,24 @@ MIDDLEWARE = [
 # ==================================================
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,"
+        "http://127.0.0.1:5173,"
+        "http://localhost:3000,"
+        "http://127.0.0.1:3000"
+    ).split(",")
+    if origin.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://ai-powered-ticket-management-and.onrender.com"
+    ).split(",")
+    if origin.strip()
 ]
 
 
@@ -137,8 +159,20 @@ TEMPLATES = [
 
 
 # ==================================================
-# MYSQL DATABASE CONFIGURATION
+# MYSQL / TIDB DATABASE CONFIGURATION
 # ==================================================
+
+DB_OPTIONS = {
+    "charset": "utf8mb4",
+}
+
+# Optional SSL certificate for TiDB Cloud
+DB_SSL_CA = os.getenv("DB_SSL_CA", "").strip()
+
+if DB_SSL_CA:
+    DB_OPTIONS["ssl"] = {
+        "ca": DB_SSL_CA,
+    }
 
 DATABASES = {
     "default": {
@@ -148,9 +182,7 @@ DATABASES = {
         "PASSWORD": os.getenv("DB_PASSWORD", ""),
         "HOST": os.getenv("DB_HOST", "127.0.0.1"),
         "PORT": os.getenv("DB_PORT", "3306"),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-        },
+        "OPTIONS": DB_OPTIONS,
     }
 }
 
@@ -167,7 +199,6 @@ AUTH_USER_MODEL = "accounts.User"
 # ==================================================
 
 REST_FRAMEWORK = {
-
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
@@ -193,21 +224,12 @@ REST_FRAMEWORK = {
 # ==================================================
 
 SIMPLE_JWT = {
-
-    # Access token valid for 10 hours
     "ACCESS_TOKEN_LIFETIME": timedelta(hours=10),
-
-    # Refresh token valid for 7 days
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
-
     "ROTATE_REFRESH_TOKENS": True,
-
     "BLACKLIST_AFTER_ROTATION": True,
-
     "UPDATE_LAST_LOGIN": True,
-
     "AUTH_HEADER_TYPES": ("Bearer",),
-
     "AUTH_TOKEN_CLASSES": (
         "rest_framework_simplejwt.tokens.AccessToken",
     ),
@@ -219,28 +241,24 @@ SIMPLE_JWT = {
 # ==================================================
 
 AUTH_PASSWORD_VALIDATORS = [
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "UserAttributeSimilarityValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "CommonPasswordValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
@@ -296,7 +314,7 @@ GEMINI_MODEL = os.getenv(
 
 if not GEMINI_API_KEY:
     print(
-        "WARNING: GEMINI_API_KEY is not configured in backend/.env"
+        "WARNING: GEMINI_API_KEY is not configured"
     )
 else:
     print("Gemini API key loaded successfully.")
