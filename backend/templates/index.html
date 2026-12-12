@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartDesk AI - Backend</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            min-height: 100vh;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1d4ed8;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            color: #1e293b;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .api-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+        }
+
+        .api-item a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .api-item a:hover {
+            text-decoration: underline;
+        }
+
+        .method {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            margin: 20px auto;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: #1e40af;
+        }
+
+        #serverMessage {
+            text-align: center;
+            color: #15803d;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        #clock {
+            text-align: center;
+            color: #64748b;
+        }
+
+        .footer {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .api-item {
+                padding: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>SmartDesk AI</h1>
+        <p>AI-Powered Ticket Management and Customer Support System</p>
+    </div>
+
+    <div class="status">
+        ● Backend Server Running Successfully
+    </div>
+
+    <div class="section">
+        <h2>Authentication APIs</h2>
+
+        <div class="api-item">
+            <a href="/api/auth/register/">Register</a>
+            <span class="method">POST</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/auth/login/">Login</a>
+            <span class="method">POST</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/auth/refresh/">Refresh Token</a>
+            <span class="method">POST</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/auth/logout/">Logout</a>
+            <span class="method">POST</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/auth/me/">Current User</a>
+            <span class="method">GET</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Customer APIs</h2>
+
+        <div class="api-item">
+            <a href="/api/customers/profile/">Customer Profile</a>
+            <span class="method">GET</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/customers/list/">Customer List</a>
+            <span class="method">GET</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Project Management</h2>
+
+        <div class="api-item">
+            <a href="/api/tickets/">Ticket Management</a>
+            <span class="method">API</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/agents/">Agent Management</a>
+            <span class="method">API</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/faqs/">FAQs</a>
+            <span class="method">API</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/api/ai/">AI Assistant</a>
+            <span class="method">API</span>
+        </div>
+
+        <div class="api-item">
+            <a href="/admin/">Django Admin Panel</a>
+            <span class="method">ADMIN</span>
+        </div>
+    </div>
+
+    <button class="button" onclick="checkServer()">
+        Check Server Status
+    </button>
+
+    <p id="serverMessage"></p>
+    <p id="clock"></p>
+
+    <div class="footer">
+        <p><strong>SmartDesk AI</strong></p>
+        <p>Django REST Framework | Python | MySQL</p>
+        <p>Backend Development Environment</p>
+    </div>
+
+</div>
+
+<script>
+    function checkServer() {
+        const message = document.getElementById("serverMessage");
+
+        message.textContent =
+            "SmartDesk AI backend homepage loaded successfully!";
+    }
+
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById("clock").textContent =
+            "Current Time: " + now.toLocaleTimeString();
+    }
+
+    updateClock();
+
+    setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

@@ -1,25 +1,11 @@
 
 from django.contrib import admin
 from django.urls import path, include
-from django.http import JsonResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return JsonResponse({
-        "message": "Welcome to AI-Powered Ticket Management System",
-        "status": "Running",
-        "authentication": {
-            "register": "/api/auth/register/",
-            "login": "/api/auth/login/",
-            "refresh": "/api/auth/refresh/",
-            "logout": "/api/auth/logout/",
-            "current_user": "/api/auth/me/",
-        },
-        "customers": {
-            "profile": "/api/customers/profile/",
-            "list": "/api/customers/list/",
-        }
-    })
+    return render(request, "index.html")
 
 
 urlpatterns = [
@@ -35,7 +21,5 @@ urlpatterns = [
     path("api/notifications/", include("notifications.urls")),
     path("api/sla/", include("sla_management.urls")),
     path("api/analytics/", include("analytics.urls")),
-
-    # AI Assistant API
     path("api/ai/", include("ai_assistant.urls")),
 ]
