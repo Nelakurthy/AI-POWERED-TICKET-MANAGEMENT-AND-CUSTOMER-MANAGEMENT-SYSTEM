@@ -5,7 +5,7 @@
 }
 
 .details-header {
-  background: #312e81;
+  background: #1d4ed8;
   color: white;
   padding: 20px 5%;
   display: flex;
@@ -40,7 +40,7 @@
 .details-back-link {
   border: none;
   background: transparent;
-  color: #4f46e5;
+  color: #2563eb;
   cursor: pointer;
   margin-bottom: 20px;
   font-size: 14px;
@@ -63,7 +63,7 @@
 }
 
 .details-title-row h1 {
-  color: #312e81;
+  color: #1d4ed8;
   margin-bottom: 8px;
 }
 
@@ -148,7 +148,7 @@
   background: #f8fafc;
   padding: 16px;
   border-radius: 8px;
-  border-left: 4px solid #4f46e5;
+  border-left: 4px solid #2563eb;
 }
 
 .message-heading {
@@ -160,7 +160,7 @@
 
 .message-heading strong,
 .history-item strong {
-  color: #312e81;
+  color: #1d4ed8;
 }
 
 .message-heading span,
@@ -209,7 +209,7 @@
 .message-form button,
 .feedback-form button,
 .details-content > button:not(.details-back-link) {
-  background: #4f46e5;
+  background: #2563eb;
   color: white;
   border: none;
   padding: 12px 18px;

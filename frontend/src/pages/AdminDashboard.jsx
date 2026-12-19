@@ -45,6 +45,13 @@ function AdminDashboard() {
     fetchAnalytics();
   }, []);
 
+  useEffect(() => {
+    if (!loading && window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [loading]);
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -186,7 +193,7 @@ function AdminDashboard() {
         </section>
 
         {/* Agent Analytics */}
-        <section className="admin-section">
+        <section className="admin-section" id="agent-analytics">
           <h2>Agent Analytics</h2>
           <div className="admin-metrics-grid">
             {renderMetrics(agents)}
@@ -195,7 +202,7 @@ function AdminDashboard() {
         </section>
 
         {/* Customer Analytics */}
-        <section className="admin-section">
+        <section className="admin-section" id="customer-analytics">
           <h2>Customer Analytics</h2>
           <div className="admin-metrics-grid">
             {renderMetrics(customers)}

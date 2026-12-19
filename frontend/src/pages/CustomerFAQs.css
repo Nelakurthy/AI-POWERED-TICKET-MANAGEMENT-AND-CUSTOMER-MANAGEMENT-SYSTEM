@@ -139,3 +139,7 @@
     padding: 16px;
   }
 }
+
+/* Requested: Dashboard and Logout banner buttons are white with dark text. */
+.customer-faq-header button { background: #ffffff !important; color: #17345f !important; border: 1px solid #ffffff !important; }
+.customer-faq-header button:hover { background: #eaf1fb !important; color: #17345f !important; }

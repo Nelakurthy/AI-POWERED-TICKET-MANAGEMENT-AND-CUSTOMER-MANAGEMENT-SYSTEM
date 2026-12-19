@@ -374,3 +374,7 @@
     flex-direction: column;
   }
 }
+
+/* Requested: Logout matches the white Dashboard button. */
+.agent-knowledge-header .agent-knowledge-logout-btn { background: #ffffff !important; color: #173b70 !important; border: 1px solid #ffffff !important; }
+.agent-knowledge-header .agent-knowledge-logout-btn:hover { background: #e5edfa !important; color: #173b70 !important; }

@@ -5,7 +5,7 @@
 }
 
 .my-tickets-header {
-  background: #312e81;
+  background: #1d4ed8;
   color: white;
   padding: 20px 5%;
   display: flex;
@@ -56,7 +56,7 @@
 
 .new-ticket-button,
 .view-ticket-button {
-  background: #4f46e5;
+  background: #2563eb;
   color: white;
   border: none;
   padding: 11px 16px;
@@ -114,8 +114,8 @@
   padding: 6px 10px;
   border-radius: 20px;
   font-size: 12px;
-  background: #e0e7ff;
-  color: #3730a3;
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
 .status-badge.open {
@@ -162,3 +162,7 @@
     align-items: stretch;
   }
 }
+
+/* Requested: Back to Dashboard button is white with dark text. */
+.my-tickets-header button { background: #ffffff !important; color: #17345f !important; border: 1px solid #ffffff !important; }
+.my-tickets-header button:hover { background: #eaf1fb !important; color: #17345f !important; }

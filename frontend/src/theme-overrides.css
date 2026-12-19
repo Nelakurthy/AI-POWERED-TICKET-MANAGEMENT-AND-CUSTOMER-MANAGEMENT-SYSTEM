@@ -1,0 +1,434 @@
+/* Unified light SaaS styling for legacy page components. */
+:root #root{color:var(--sd-text)}
+:root #root :is(h1,h2,h3,h4,h5,h6,strong,b,label,th){color:#172b4d}
+:root #root :is(p,small,.muted,.description,.subtitle,.helper-text){color:#687b98}
+:root #root :is(input,textarea,select){color:#172b4d;background:#fff;border-color:#dce5f1;border-radius:9px}
+:root #root :is(input,textarea,select)::placeholder{color:#91a0b5;opacity:1}
+:root #root table{border-collapse:separate;border-spacing:0;width:100%}
+:root #root th{background:#f3f7fd;color:#526783;font-size:11px;letter-spacing:.045em;text-transform:uppercase}
+:root #root td{border-color:#e8eef6}
+:root #root tr:hover td{background:#f8fbff}
+:root #root :is([class*="card"],[class*="panel"],[class*="section"],[class*="table-wrapper"],[class*="table-wrap"]){border-color:#e4ebf5}
+:root #root :is(button,[role="button"]){transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+:root #root button:hover:not(:disabled){filter:brightness(1.02)}
+/* Shared visual polish for dashboards, forms, data grids and content pages. */
+:root #root :is(.admin-section,.agent-ticket-section,.tickets-section,.customer-card,.agent-card,.admin-detail-card,.admin-analytics-panel,.admin-table-wrapper,.admin-analytics-table-wrap,.admin-sla-table-wrap,.admin-notifications-list){border-radius:15px;box-shadow:0 5px 20px rgba(25,55,100,.045)}
+:root #root :is(table th,table td){padding:13px 15px;vertical-align:middle}
+:root #root :is(input,textarea,select):focus{border-color:#6ca2f4;box-shadow:0 0 0 3px rgba(37,99,235,.1);outline:0}
+:root #root :is(.admin-dashboard,.agent-dashboard,.customer-dashboard,.admin-analytics-page,.admin-notifications-page,.admin-sla-page,.customer-page,.ai-assistant-page){font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+:root #root :is(.admin-dashboard h1,.agent-dashboard h1,.customer-dashboard h1){letter-spacing:-.035em}
+:root #root :is(.status-badge,.priority-badge){font-weight:700;letter-spacing:.01em}
+
+
+/* === SmartDesk AI: accessible text contrast fixes === */
+/* Dark blue navigation and branded header surfaces always use white text. */
+:root #root .sd-sidebar,
+:root #root .sd-sidebar :is(h1,h2,h3,h4,h5,h6,strong,b,label,p,small,span,a),
+:root #root .sd-sidebar .sd-nav-link,
+:root #root .sd-sidebar .sd-sidebar-caption,
+:root #root .sd-sidebar .sd-sidebar-version {
+  color: #ffffff !important;
+}
+:root #root .sd-sidebar .sd-brand-copy small,
+:root #root .sd-sidebar .sd-sidebar-caption,
+:root #root .sd-sidebar .sd-sidebar-version {
+  color: #c4d4eb !important;
+}
+:root #root :is(.admin-analytics-header,.admin-header,.agent-header,.dashboard-header) {
+  color: #ffffff !important;
+}
+:root #root :is(.admin-analytics-header,.admin-header,.agent-header,.dashboard-header)
+  :is(h1,h2,h3,h4,h5,h6,strong,b,label,p,small,span,a) {
+  color: #ffffff !important;
+}
+/* White/light buttons on dark headers retain dark readable lettering. */
+:root #root :is(.admin-analytics-header,.admin-header,.agent-header,.dashboard-header)
+  button:not(.sd-button-primary) {
+  background-color: #ffffff !important;
+  color: #172b4d !important;
+}
+/* Primary/colored buttons use white lettering. */
+:root #root :is(
+  .admin-dashboard-actions button,
+  .dashboard-ai-button,
+  .create-ticket-button,
+  .view-faq-button,
+  .refresh-button,
+  .agent-notifications-button,
+  .admin-analytics-button,
+  .admin-tickets-button,
+  .admin-knowledge-button,
+  .admin-sla-button,
+  .admin-faq-button,
+  .admin-notifications-button,
+  .sd-button-primary
+) {
+  color: #ffffff !important;
+}
+/* Light page surfaces, cards, tables and form controls use dark readable text. */
+:root #root :is(
+  .admin-analytics-page,
+  .admin-analytics-content,
+  .admin-analytics-heading,
+  .admin-analytics-section,
+  .admin-analytics-panel,
+  .admin-analytics-metric,
+  .admin-dashboard,
+  .agent-dashboard,
+  .customer-dashboard,
+  .admin-content,
+  .agent-content,
+  .dashboard-content,
+  .admin-section,
+  .admin-metric,
+  .agent-stat-card,
+  .agent-ticket-section,
+  .stat-card,
+  .tickets-section
+) {
+  color: #172b4d;
+}
+:root #root :is(
+  .admin-analytics-heading h1,
+  .admin-analytics-section h2,
+  .admin-analytics-panel h2,
+  .admin-analytics-panel h3,
+  .admin-analytics-metric strong,
+  .admin-welcome h1,
+  .admin-section h2,
+  .agent-welcome h2,
+  .agent-section-heading h2,
+  .welcome-section h1,
+  .tickets-section h2
+) {
+  color: #172b4d !important;
+}
+:root #root :is(
+  .admin-analytics-heading p,
+  .admin-analytics-metric span,
+  .admin-analytics-empty,
+  .admin-welcome p,
+  .agent-welcome p,
+  .agent-section-heading p,
+  .stat-card span,
+  .welcome-section p
+) {
+  color: #526783 !important;
+}
+:root #root :is(.admin-analytics-table,.admin-ticket-table,.agent-ticket-table,.table-container table)
+  td {
+  color: #263b59 !important;
+}
+:root #root :is(.admin-analytics-table,.admin-ticket-table,.agent-ticket-table,.table-container table)
+  th {
+  color: #344b6b !important;
+}
+:root #root :is(input,textarea,select) {
+  color: #172b4d !important;
+  background: #ffffff !important;
+}
+:root #root :is(input,textarea,select)::placeholder {
+  color: #71829a !important;
+  opacity: 1;
+}
+
+/* === Global dashboard contrast: every role and every route === */
+:root #root :is(.agent-notifications-header,.admin-analytics-header,.admin-header,.agent-header,.dashboard-header,.admin-dashboard-header,.agent-dashboard-header,.customer-dashboard-header,.admin-page-header,.agent-page-header,.customer-page-header) { color:#fff!important; }
+:root #root :is(.agent-notifications-header,.admin-analytics-header,.admin-header,.agent-header,.dashboard-header,.admin-dashboard-header,.agent-dashboard-header,.customer-dashboard-header,.admin-page-header,.agent-page-header,.customer-page-header) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,label,small,a) { color:#fff!important; }
+:root #root :is(.agent-notifications-content,.admin-analytics-content,.admin-analytics-page,.admin-dashboard,.agent-dashboard,.customer-dashboard,.admin-content,.agent-content,.customer-content,.dashboard-content,.agent-notification-card,.agent-notification-stats>div,.admin-section,.agent-ticket-section,.tickets-section,.stat-card,.agent-stat-card,.admin-metric) { color:#172b4d!important; }
+:root #root :is(.agent-notifications-content h1,.agent-notifications-content h2,.agent-notifications-content h3,.agent-notification-card h1,.agent-notification-card h2,.agent-notification-card h3,.agent-notification-stats strong,.admin-content h1,.admin-content h2,.admin-content h3,.agent-content h1,.agent-content h2,.agent-content h3,.customer-content h1,.customer-content h2,.customer-content h3) { color:#172b4d!important; }
+:root #root :is(.agent-notification-filters button.active,.agent-notification-card button,.sd-nav-link.active) { color:#fff!important; }
+:root #root :is(.agent-notifications-actions button,.agent-notification-filters button) { background:#fff; color:#172b4d; }
+
+/* === Consistent, subtle motion across Admin, Agent and Customer pages === */
+@keyframes sd-dashboard-enter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes sd-soft-pop { from{opacity:0;transform:translateY(9px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+:root #root :is(.admin-dashboard,.agent-dashboard,.customer-dashboard,.admin-analytics-page,.admin-notifications-page,.agent-notifications-page,.agent-sla-page,.customer-sla-page,.ai-assistant-page,.agent-notifications-content,.admin-content,.agent-content,.customer-content) { animation:sd-dashboard-enter .42s cubic-bezier(.2,.7,.2,1) both; }
+:root #root :is(.admin-section,.agent-ticket-section,.tickets-section,.stat-card,.agent-stat-card,.admin-metric,.agent-notification-card,.agent-notification-stats>div,.admin-analytics-panel,.admin-analytics-metric,.customer-card,.agent-card) { animation:sd-soft-pop .45s ease both; transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+:root #root :is(.admin-section,.agent-ticket-section,.tickets-section,.stat-card,.agent-stat-card,.admin-metric,.agent-notification-card,.agent-notification-stats>div,.admin-analytics-panel,.admin-analytics-metric,.customer-card,.agent-card):hover { transform:translateY(-3px);box-shadow:0 10px 26px rgba(25,55,100,.10); }
+:root #root button:not(:disabled),:root #root a,:root #root .sd-nav-link { transition:color .18s ease,background-color .18s ease,transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+:root #root button:not(:disabled):hover { transform:translateY(-1px); }
+:root #root button:not(:disabled):active { transform:translateY(0) scale(.985); }
+@media(prefers-reduced-motion:reduce){:root #root *,:root #root *:before,:root #root *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* === Final cross-role banner contrast fix (Admin / Agent / Customer) === */
+:root #root :is(
+  .agent-knowledge-header,
+  .customer-knowledge-header,
+  .customer-faq-header,
+  .knowledge-header,
+  .faq-header,
+  .admin-sla-header,
+  .agent-sla-header,
+  .customer-sla-header,
+  .admin-notifications-header,
+  .customer-notifications-header,
+  .admin-tickets-header,
+  .admin-detail-header,
+  .agent-detail-header,
+  .details-header,
+  .my-tickets-header,
+  .ai-header,
+  .ai-chat-header
+) {
+  color: #ffffff !important;
+}
+:root #root :is(
+  .agent-knowledge-header,
+  .customer-knowledge-header,
+  .customer-faq-header,
+  .knowledge-header,
+  .faq-header,
+  .admin-sla-header,
+  .agent-sla-header,
+  .customer-sla-header,
+  .admin-notifications-header,
+  .customer-notifications-header,
+  .admin-tickets-header,
+  .admin-detail-header,
+  .agent-detail-header,
+  .details-header,
+  .my-tickets-header,
+  .ai-header,
+  .ai-chat-header
+) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,a) {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+/* Keep the intended contrast of controls placed inside branded banners. */
+:root #root :is(
+  .agent-knowledge-header,
+  .customer-knowledge-header,
+  .customer-faq-header,
+  .knowledge-header,
+  .faq-header,
+  .admin-sla-header,
+  .agent-sla-header,
+  .customer-sla-header,
+  .admin-notifications-header,
+  .customer-notifications-header,
+  .admin-tickets-header,
+  .admin-detail-header,
+  .agent-detail-header,
+  .details-header,
+  .my-tickets-header,
+  .ai-header,
+  .ai-chat-header
+) button {
+  opacity: 1 !important;
+}
+:root #root :is(
+  .agent-knowledge-dashboard-btn,
+  .customer-knowledge-dashboard-btn,
+  .knowledge-dashboard-btn,
+  .faq-dashboard-btn,
+  .customer-faq-dashboard-btn,
+  .admin-knowledge-dashboard-btn,
+  .admin-faq-dashboard-btn
+) {
+  color: #17345f !important;
+}
+:root #root :is(
+  .agent-knowledge-logout-btn,
+  .customer-knowledge-logout-btn,
+  .customer-faq-logout-btn,
+  .knowledge-logout-btn,
+  .faq-logout-btn
+) {
+  color: #ffffff !important;
+}
+/* Text on every light content surface remains dark and readable. */
+:root #root :is(
+  .agent-knowledge-page,
+  .customer-knowledge-page,
+  .customer-faq-page,
+  .knowledge-page,
+  .faq-page,
+  .agent-knowledge-list-section,
+  .customer-knowledge-list-section,
+  .customer-faq-content,
+  .knowledge-list-section,
+  .faq-content
+) {
+  color: #172b4d;
+}
+:root #root :is(
+  .agent-knowledge-list-section,
+  .customer-knowledge-list-section,
+  .customer-faq-content,
+  .knowledge-list-section,
+  .faq-content
+) :is(h1,h2,h3,h4,h5,h6,strong,b,label,td) {
+  color: #172b4d !important;
+}
+:root #root :is(
+  .agent-knowledge-list-section,
+  .customer-knowledge-list-section,
+  .customer-faq-content,
+  .knowledge-list-section,
+  .faq-content
+) :is(p,small,.agent-knowledge-content,.customer-knowledge-content) {
+  color: #526783 !important;
+}
+/* Apply restrained motion to all role pages and their cards, including legacy pages. */
+@keyframes sd-page-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sd-card-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+:root #root :is(
+  .agent-knowledge-page,
+  .customer-knowledge-page,
+  .customer-faq-page,
+  .knowledge-page,
+  .faq-page,
+  .admin-analytics-page,
+  .admin-notifications-page,
+  .agent-notifications-page,
+  .admin-sla-page,
+  .agent-sla-page,
+  .customer-sla-page,
+  .admin-dashboard,
+  .agent-dashboard,
+  .customer-dashboard
+) {
+  animation: sd-page-arrive .38s ease-out both;
+}
+:root #root :is(
+  .agent-knowledge-card,
+  .customer-knowledge-card,
+  .knowledge-card,
+  .faq-card,
+  .faq-item,
+  .agent-knowledge-list-section,
+  .customer-knowledge-list-section,
+  .customer-faq-content,
+  .knowledge-list-section,
+  .faq-content
+) {
+  animation: sd-card-arrive .42s ease-out both;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+:root #root :is(
+  .agent-knowledge-card,
+  .customer-knowledge-card,
+  .knowledge-card,
+  .faq-card,
+  .faq-item
+):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(20, 48, 88, .11);
+}
+:root #root button:not(:disabled) {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+:root #root button:not(:disabled):hover {
+  filter: brightness(1.035);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root #root :is(.agent-knowledge-page,.customer-knowledge-page,.customer-faq-page,.knowledge-page,.faq-page),
+  :root #root :is(.agent-knowledge-card,.customer-knowledge-card,.knowledge-card,.faq-card,.faq-item) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Specific legacy FAQ and Knowledge Base content surfaces. */
+:root #root .customer-faq-main,
+:root #root .customer-faq-panel,
+:root #root .customer-faq-list article,
+:root #root .knowledge-form-card,
+:root #root .knowledge-list-section,
+:root #root .knowledge-article-card,
+:root #root .faq-panel,
+:root #root .faq-item {
+  color: #172b4d;
+}
+:root #root :is(.customer-faq-main,.customer-faq-panel,.customer-faq-list article,.knowledge-form-card,.knowledge-list-section,.faq-panel,.faq-item) :is(h1,h2,h3,h4,h5,h6,strong,b,label) {
+  color: #172b4d !important;
+}
+:root #root :is(.customer-faq-main,.customer-faq-panel,.customer-faq-list article,.knowledge-form-card,.knowledge-list-section,.faq-panel,.faq-item) :is(p,small) {
+  color: #526783 !important;
+}
+:root #root .customer-faq-header button:first-of-type,
+:root #root .customer-knowledge-dashboard-btn,
+:root #root .agent-knowledge-dashboard-btn,
+:root #root .knowledge-dashboard-btn,
+:root #root .faq-header button {
+  color: #17345f !important;
+}
+:root #root .customer-faq-header button:last-of-type,
+:root #root .customer-knowledge-logout-btn,
+:root #root .agent-knowledge-logout-btn,
+:root #root .knowledge-logout-btn {
+  color: #ffffff !important;
+}
+
+
+/* === Final role-wide contrast and navigation behavior === */
+:root #root :is(
+  .admin-header,.agent-header,.dashboard-header,.admin-analytics-header,
+  .admin-notifications-header,.admin-sla-header,.admin-tickets-header,
+  .admin-detail-header,.agent-detail-header,.agent-knowledge-header,
+  .agent-notifications-header,.agent-sla-header,.customer-faq-header,
+  .customer-knowledge-header,.customer-notifications-header,
+  .customer-sla-header,.details-header,.faq-header,.knowledge-header,
+  .my-tickets-header,.ai-header,.ai-chat-header
+) {
+  color: #fff !important;
+}
+:root #root :is(
+  .admin-header,.agent-header,.dashboard-header,.admin-analytics-header,
+  .admin-notifications-header,.admin-sla-header,.admin-tickets-header,
+  .admin-detail-header,.agent-detail-header,.agent-knowledge-header,
+  .agent-notifications-header,.agent-sla-header,.customer-faq-header,
+  .customer-knowledge-header,.customer-notifications-header,
+  .customer-sla-header,.details-header,.faq-header,.knowledge-header,
+  .my-tickets-header,.ai-header,.ai-chat-header
+) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,label,small,a) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+/* Header controls are light surfaces in this design, so use dark lettering. */
+:root #root :is(
+  .admin-header,.agent-header,.dashboard-header,.admin-analytics-header,
+  .admin-notifications-header,.admin-sla-header,.admin-tickets-header,
+  .admin-detail-header,.agent-detail-header,.agent-knowledge-header,
+  .agent-notifications-header,.agent-sla-header,.customer-faq-header,
+  .customer-knowledge-header,.customer-notifications-header,
+  .customer-sla-header,.details-header,.faq-header,.knowledge-header,
+  .my-tickets-header,.ai-header,.ai-chat-header
+) button:not(.sd-button-primary) {
+  color: #172b4d !important;
+}
+/* Content panels and cards retain dark text regardless of role. */
+:root #root :is(
+  .admin-notifications-page,.customer-notifications-page,
+  .agent-notifications-page,.admin-sla-page,.agent-sla-page,
+  .customer-sla-page,.admin-tickets-page,.agent-tickets-page,
+  .customer-tickets-page,.admin-faq-page,.customer-faq-page,
+  .admin-knowledge-page,.agent-knowledge-page,.customer-knowledge-page,
+  .admin-analytics-page,.admin-dashboard,.agent-dashboard,.customer-dashboard
+) :is(article,section,[class*="card"],[class*="panel"],[class*="stat"],[class*="metric"]) {
+  color: #172b4d;
+}
+:root #root .sd-sidebar .sd-nav-link { color: #e7effb !important; }
+:root #root .sd-sidebar .sd-nav-link.active,
+:root #root .sd-sidebar .sd-nav-link.active :is(span,strong) { color: #fff !important; }
+:root #root .sd-navigation { overscroll-behavior: contain; scrollbar-width: thin; }
+:root #root .sd-navigation::-webkit-scrollbar { width: 5px; }
+:root #root .sd-navigation::-webkit-scrollbar-thumb { background: #ffffff35; border-radius: 8px; }
+:root #root :is(
+  .admin-header,.agent-header,.dashboard-header,.admin-analytics-header,
+  .admin-notifications-header,.admin-sla-header,.admin-tickets-header,
+  .admin-detail-header,.agent-detail-header,.agent-knowledge-header,
+  .agent-notifications-header,.agent-sla-header,.customer-faq-header,
+  .customer-knowledge-header,.customer-notifications-header,
+  .customer-sla-header,.details-header,.faq-header,.knowledge-header,
+  .my-tickets-header,.ai-header,.ai-chat-header
+) button:not(.sd-button-primary) :is(span,strong,b) {
+  color: #172b4d !important;
+}

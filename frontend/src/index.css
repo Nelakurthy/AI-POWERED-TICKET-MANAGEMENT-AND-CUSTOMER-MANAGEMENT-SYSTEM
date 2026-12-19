@@ -1,17 +1,5 @@
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
-}
-
-button,
-input {
-  font-family: inherit;
-}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b4d;background:#f4f7fc;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--sd-bg:#f4f7fc;--sd-surface:#fff;--sd-surface-soft:#f0f5ff;--sd-text:#172b4d;--sd-muted:#687b98;--sd-border:#e2eaf5;--sd-primary:#2563eb;--sd-primary-hover:#1d4ed8;--sd-navy:#10284f;--sd-shadow:0 8px 28px rgba(25,55,100,.07);--sd-focus:rgba(37,99,235,.2);color-scheme:light}
+*{box-sizing:border-box}html{min-width:320px;scroll-behavior:auto}body{margin:0;min-width:320px;min-height:100vh;background:var(--sd-bg);color:var(--sd-text)}button,input,textarea,select{font:inherit}button{cursor:pointer}a{transition:color .18s ease}::selection{background:#dbeafe} :focus-visible{outline:3px solid var(--sd-focus);outline-offset:2px}
+@keyframes sd-app-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}#root{animation:sd-app-enter .35s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -7,7 +7,7 @@
 }
 
 .customer-notifications-header {
-  background: #312e81;
+  background: #1d4ed8;
   color: white;
   padding: 20px 5%;
   display: flex;
@@ -36,7 +36,7 @@
   border: 1px solid white;
   border-radius: 7px;
   background: white;
-  color: #312e81;
+  color: #1d4ed8;
   font-weight: 600;
   cursor: pointer;
 }
@@ -84,7 +84,7 @@
 .customer-notification-stats strong {
   margin-top: 10px;
   font-size: 27px;
-  color: #312e81;
+  color: #1d4ed8;
 }
 
 .customer-notification-filters {
@@ -103,9 +103,9 @@
 }
 
 .customer-notification-filters button.active {
-  background: #312e81;
+  background: #1d4ed8;
   color: white;
-  border-color: #312e81;
+  border-color: #1d4ed8;
 }
 
 .customer-notification-card {
@@ -137,7 +137,7 @@
   padding: 9px 15px;
   border: 0;
   border-radius: 6px;
-  background: #4f46e5;
+  background: #2563eb;
   color: white;
   font-weight: 600;
   cursor: pointer;

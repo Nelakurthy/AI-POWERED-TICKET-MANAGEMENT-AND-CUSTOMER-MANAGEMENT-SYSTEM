@@ -540,3 +540,6 @@
   }
 }
 
+/* Requested: Logout matches the white Dashboard button. */
+.knowledge-header .knowledge-logout-btn { background: #ffffff !important; color: #173b70 !important; border: 1px solid #ffffff !important; }
+.knowledge-header .knowledge-logout-btn:hover { background: #e5edfa !important; color: #173b70 !important; }

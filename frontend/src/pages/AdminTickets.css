@@ -235,8 +235,8 @@
 }
 
 .status-assigned {
-  color: #6d28d9;
-  background: #ede9fe;
+  color: #2563eb;
+  background: #dbeafe;
 }
 
 .status-in_progress {
@@ -320,4 +320,19 @@
   .admin-tickets-title h2 {
     font-size: 23px;
   }
+}
+
+/* Requested: white Dashboard button in the Admin Tickets banner. */
+.admin-tickets-header .admin-back-button { background: #ffffff !important; color: #17345f !important; border: 1px solid #ffffff !important; }
+.admin-tickets-header .admin-back-button:hover { background: #eaf1fb !important; color: #17345f !important; }
+
+/* Requested: Refresh button matches the white Dashboard button in the banner. */
+.admin-tickets-header .admin-refresh-button {
+  background: #ffffff !important;
+  color: #17345f !important;
+  border: 1px solid #ffffff !important;
+}
+.admin-tickets-header .admin-refresh-button:hover {
+  background: #eaf1fb !important;
+  color: #17345f !important;
 }

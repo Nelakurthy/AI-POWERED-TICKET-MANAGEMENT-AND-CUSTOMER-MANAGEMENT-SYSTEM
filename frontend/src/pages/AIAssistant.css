@@ -38,7 +38,7 @@
   margin: 0;
   font-size: 27px;
   font-weight: 800;
-  color: #312e81;
+  color: #1d4ed8;
 }
 
 .ai-header-left p {
@@ -75,7 +75,7 @@
   padding: 11px 17px;
   border: none;
   border-radius: 9px;
-  background: #312e81;
+  background: #1d4ed8;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -84,7 +84,7 @@
 }
 
 .ai-back-button:hover {
-  background: #4338ca;
+  background: #1d4ed8;
   transform: translateY(-2px);
 }
 
@@ -138,7 +138,7 @@
 }
 
 .ai-new-chat-button:hover {
-  background: #6366f1;
+  background: #2563eb;
   transform: translateY(-2px);
 }
 
@@ -248,7 +248,7 @@
   justify-content: center;
   margin-bottom: 25px;
   border-radius: 28px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
   color: #ffffff;
   font-size: 43px;
   box-shadow: 0 12px 30px rgba(79, 70, 229, 0.25);
@@ -273,7 +273,7 @@
   padding: 14px 25px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -307,7 +307,7 @@
 
 .ai-chat-header h2 {
   margin: 0;
-  color: #312e81;
+  color: #1d4ed8;
   font-size: 19px;
 }
 
@@ -342,7 +342,7 @@
 
 .ai-chat-empty h3 {
   margin: 0 0 10px;
-  color: #312e81;
+  color: #1d4ed8;
   font-size: 23px;
 }
 
@@ -379,7 +379,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #e0e7ff;
+  background: #dbeafe;
   font-size: 18px;
 }
 
@@ -396,7 +396,7 @@
 }
 
 .ai-user-message .ai-message-content {
-  background: #4f46e5;
+  background: #2563eb;
   color: #ffffff;
 }
 
@@ -404,11 +404,11 @@
   margin-bottom: 7px;
   font-size: 12px;
   font-weight: 800;
-  color: #4338ca;
+  color: #1d4ed8;
 }
 
 .ai-user-message .ai-message-sender {
-  color: #e0e7ff;
+  color: #dbeafe;
 }
 
 .ai-message-text {
@@ -473,7 +473,7 @@
 }
 
 .ai-input-form input:focus {
-  border-color: #6366f1;
+  border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
@@ -486,7 +486,7 @@
   padding: 14px 23px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -547,7 +547,7 @@
 }
 
 .ai-conversation-list::-webkit-scrollbar-thumb {
-  background: #6366f1;
+  background: #2563eb;
   border-radius: 10px;
 }
 

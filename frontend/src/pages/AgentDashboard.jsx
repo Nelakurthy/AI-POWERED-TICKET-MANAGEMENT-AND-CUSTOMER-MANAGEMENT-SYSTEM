@@ -11,7 +11,7 @@ function getList(data) {
   return [];
 }
 
-function AgentDashboard() {
+function AgentDashboard({ showOnlyTickets = false }) {
   const navigate = useNavigate();
 
   const [tickets, setTickets] = useState([]);
@@ -71,7 +71,7 @@ function AgentDashboard() {
     date ? new Date(date).toLocaleString() : "—";
 
   return (
-    <div className="agent-dashboard">
+    <div className={`agent-dashboard ${showOnlyTickets ? "agent-dashboard--tickets-only" : ""}`}>
 
       {/* Header */}
       <header className="agent-header">
@@ -129,8 +129,13 @@ function AgentDashboard() {
       <main className="agent-content">
 
         <section className="agent-welcome">
-          <h2>Agent Dashboard</h2>
-          <p>View and manage the tickets assigned to you.</p>
+          <div>
+            <h2>Agent Dashboard</h2>
+            <p>View and manage the tickets assigned to you.</p>
+          </div>
+          <button className="refresh-button" onClick={fetchTickets} disabled={loading}>
+            {loading ? "Refreshing..." : "Refresh Tickets"}
+          </button>
         </section>
 
         {/* Ticket Statistics */}
@@ -169,7 +174,7 @@ function AgentDashboard() {
         </section>
 
         {/* Assigned Tickets */}
-        <section className="agent-ticket-section">
+        <section className="agent-ticket-section" id="assigned-tickets">
 
           <div className="agent-section-heading">
             <h2>My Assigned Tickets</h2>

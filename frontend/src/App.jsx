@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -45,8 +46,9 @@ import AIAssistant from "./pages/AIAssistant";
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
 
           {/* PUBLIC ROUTES */}
@@ -139,6 +141,15 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={["AGENT"]}>
                 <AgentDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/agent/my-tickets"
+            element={
+              <ProtectedRoute allowedRoles={["AGENT"]}>
+                <AgentDashboard showOnlyTickets />
               </ProtectedRoute>
             }
           />
@@ -286,8 +297,9 @@ function App() {
           />
 
         </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

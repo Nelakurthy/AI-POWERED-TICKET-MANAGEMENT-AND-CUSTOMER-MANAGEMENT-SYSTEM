@@ -7,7 +7,7 @@
 }
 
 .customer-sla-header {
-  background: #312e81;
+  background: #1d4ed8;
   color: white;
   padding: 20px 5%;
   display: flex;
@@ -36,13 +36,13 @@
   border: 1px solid white;
   border-radius: 7px;
   background: white;
-  color: #312e81;
+  color: #1d4ed8;
   font-weight: 600;
   cursor: pointer;
 }
 
 .customer-sla-actions button:hover {
-  background: #e0e7ff;
+  background: #dbeafe;
 }
 
 .customer-sla-content {

@@ -151,7 +151,7 @@ function CustomerDashboard() {
           </div>
         </section>
 
-        <section className="tickets-section">
+        <section className="tickets-section" id="customer-tickets">
           <h2>My Recent Tickets</h2>
 
           {loading && <p>Loading your tickets...</p>}

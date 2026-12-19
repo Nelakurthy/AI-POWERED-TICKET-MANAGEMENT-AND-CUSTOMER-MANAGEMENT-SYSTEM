@@ -215,3 +215,7 @@
     padding: 16px;
   }
 }
+
+/* Requested: both banner actions use white backgrounds with dark text. */
+.faq-header .faq-header-actions button { background: #ffffff !important; color: #17345f !important; border: 1px solid #ffffff !important; }
+.faq-header .faq-header-actions button:hover { background: #eaf1fb !important; color: #17345f !important; }

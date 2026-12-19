@@ -188,3 +188,39 @@
     flex-wrap: wrap;
   }
 }
+
+/* Requested: keep every notification content label/text dark and readable. */
+.agent-notifications-content,
+.agent-notifications-content h2,
+.agent-notifications-content p,
+.agent-notifications-content span,
+.agent-notifications-content strong,
+.agent-notifications-content small,
+.agent-notifications-content time,
+.agent-notifications-content label,
+.agent-notifications-content .agent-notification-card,
+.agent-notifications-content .agent-notification-card * { color: #172b4d; }
+.agent-notifications-content .agent-notification-filters button.active,
+.agent-notifications-content .agent-notification-card button { color: #ffffff; }
+.agent-notifications-content .agent-notification-error { color: #7f1d1d; }
+
+/* Final contrast override: every text element on the white notifications area stays dark. */
+.agent-notifications-content,
+.agent-notifications-content :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,time,div,article) {
+  color: #172b4d !important;
+}
+.agent-notifications-content .agent-notification-filters button,
+.agent-notifications-content .agent-notification-filters button:not(.active) {
+  color: #172b4d !important;
+  background: #ffffff !important;
+}
+.agent-notifications-content .agent-notification-filters button.active {
+  color: #ffffff !important;
+  background: #172554 !important;
+}
+.agent-notifications-content .agent-notification-card button {
+  color: #ffffff !important;
+}
+.agent-notifications-content .agent-notification-card .unread { color: #991b1b !important; }
+.agent-notifications-content .agent-notification-card .read { color: #166534 !important; }
+.agent-notifications-content .agent-notification-error { color: #7f1d1d !important; }
